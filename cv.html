@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){try{if(localStorage.getItem('ps_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV &amp; Academic Achievements — Satwik Mahapatra</title>
+<meta name="description" content="CV, academic timeline, and achievements of Satwik Mahapatra, undergraduate at IISc Bengaluru.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CV &amp; Academic Achievements — Satwik Mahapatra">
+<meta property="og:description" content="CV, academic timeline, and achievements of Satwik Mahapatra, undergraduate at IISc Bengaluru.">
+<meta property="og:image" content="assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CV &amp; Academic Achievements — Satwik Mahapatra">
+<meta name="twitter:description" content="CV, academic timeline, and achievements of Satwik Mahapatra, undergraduate at IISc Bengaluru.">
+<meta name="twitter:image" content="assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="brand">Satwik Mahapatra</a>
+    <ul class="nav-links">
+      <li><a href="index.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="cv.html">CV &amp; Achievements</a></li>
+      <li><a href="campus.html">Campus Life</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle day/night theme" title="Toggle day/night theme"></button>
+      <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="section" style="padding-bottom:0">
+  <div class="container">
+    <span class="eyebrow reveal">CV &amp; Academic Achievements</span>
+    <h1 class="reveal">My path so far</h1>
+    <p class="reveal" style="max-width:60ch">A running timeline of coursework, milestones, and achievements — most recent first.</p>
+    <div class="cv-download reveal">
+      <div>
+        <strong>Downloadable CV</strong>
+        <p style="margin:.2em 0 0">Grab the PDF version for the full details.</p>
+      </div>
+      <div style="display:flex;gap:.8rem;align-items:center;flex-wrap:wrap">
+        <button class="btn btn-ghost" id="cv-pdf-preview-btn" type="button">Preview</button>
+        <a class="btn btn-primary" id="cv-pdf-link" href="assets/Satwik_Mahapatra_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+        <label class="btn btn-ghost" id="cv-pdf-upload-label" style="display:none">
+          Replace PDF
+          <input type="file" id="cv-pdf-upload" accept="application/pdf" style="display:none">
+        </label>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="timeline" id="timeline-track"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; <span id="year"></span> Satwik Mahapatra.</p>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/data-inline.js"></script>
+<script src="js/store.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/edit.js"></script>
+<script src="js/main.js"></script>
+<script src="js/command-palette.js"></script>
+<script src="js/cv.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', ()=>{
+    if (Auth.isAdmin()) document.getElementById('cv-pdf-upload-label').style.display = 'inline-flex';
+  });
+</script>
+</body>
+</html>

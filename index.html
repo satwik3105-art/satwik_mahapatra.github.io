@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){try{if(localStorage.getItem('ps_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satwik Mahapatra — Biology, IISc</title>
+<meta name="description" content="Personal portfolio of Satwik Mahapatra, undergraduate at IISc exploring oncology and stem cell biology.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Satwik Mahapatra — Biology, IISc">
+<meta property="og:description" content="Personal portfolio of Satwik Mahapatra, undergraduate at IISc exploring oncology and stem cell biology.">
+<meta property="og:image" content="assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Satwik Mahapatra — Biology, IISc">
+<meta name="twitter:description" content="Personal portfolio of Satwik Mahapatra, undergraduate at IISc exploring oncology and stem cell biology.">
+<meta name="twitter:image" content="assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="brand">Satwik Mahapatra</a>
+    <ul class="nav-links">
+      <li><a href="index.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="cv.html">CV &amp; Achievements</a></li>
+      <li><a href="campus.html">Campus Life</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle day/night theme" title="Toggle day/night theme"></button>
+      <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero section">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow reveal">About Me</span>
+      <h1 class="reveal" id="hero-greeting" data-editable data-field="greeting">Hello!</h1>
+      <p class="lead reveal" id="hero-intro-line"></p>
+      <div id="hero-bio-paragraphs"></div>
+      <div class="hero-actions reveal">
+        <a href="projects.html" class="btn btn-primary">See my projects</a>
+        <a href="cv.html" class="btn btn-ghost">View CV</a>
+      </div>
+      <div class="chip-row reveal" id="hero-socials"></div>
+    </div>
+    <div class="reveal">
+      <div class="hero-photo">
+        <div id="hero-photo-inner"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>What pulls me in</h2>
+        <p>The corners of biology I keep coming back to.</p>
+      </div>
+    </div>
+    <div class="interest-grid reveal-stagger" id="interest-grid"></div>
+    <div class="about-quote reveal" id="about-quote"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-links">
+      <a href="projects.html">Projects</a>
+      <a href="blog.html">Blog</a>
+      <a href="cv.html">CV</a>
+      <a href="campus.html">Campus Life</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p>&copy; <span id="year"></span> Satwik Mahapatra. Built with curiosity (and a little bit of code).</p>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/data-inline.js"></script>
+<script src="js/store.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/edit.js"></script>
+<script src="js/main.js"></script>
+<script src="js/command-palette.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

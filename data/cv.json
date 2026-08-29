@@ -1,0 +1,9 @@
+{
+  "pdfUrl": "assets/Satwik_Mahapatra_CV.pdf",
+  "timeline": [
+    { "year": "2026", "category": "education", "title": "Started 2nd Year, Undergraduate Programme", "org": "Indian Institute of Science (IISc), Bengaluru", "description": "Continuing coursework with a growing focus on biological sciences; exploring lab opportunities in oncology and stem cell biology." },
+    { "year": "2025", "category": "education", "title": "Joined IISc — Undergraduate Programme", "org": "Indian Institute of Science (IISc), Bengaluru", "description": "Began undergraduate studies with a broad science curriculum spanning biology, chemistry, physics, and mathematics." },
+    { "year": "2025", "category": "education", "title": "Completed Senior Secondary Education", "org": "", "description": "Finished school with a focus on the sciences, building the foundation for undergraduate study." },
+    { "year": "2024", "category": "achievement", "title": "Academic Achievement", "org": "", "description": "Add details of an olympiad, scholarship, or exam result here." }
+  ]
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){try{if(localStorage.getItem('ps_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Life at IISc — Satwik Mahapatra</title>
+<meta name="description" content="A photo log of campus life at the Indian Institute of Science, Bengaluru.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Campus Life at IISc — Satwik Mahapatra">
+<meta property="og:description" content="A photo log of campus life at the Indian Institute of Science, Bengaluru.">
+<meta property="og:image" content="assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Campus Life at IISc — Satwik Mahapatra">
+<meta name="twitter:description" content="A photo log of campus life at the Indian Institute of Science, Bengaluru.">
+<meta name="twitter:image" content="assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="brand">Satwik Mahapatra</a>
+    <ul class="nav-links">
+      <li><a href="index.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="cv.html">CV &amp; Achievements</a></li>
+      <li><a href="campus.html">Campus Life</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle day/night theme" title="Toggle day/night theme"></button>
+      <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="section" style="padding-bottom:0">
+  <div class="container">
+    <span class="eyebrow reveal">Campus Life</span>
+    <h1 class="reveal">Life at IISc, one outing at a time</h1>
+    <p class="reveal" style="max-width:60ch">Each card is a place or a day worth remembering — click through for the story and the full set of photos.</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="card-grid" id="campus-grid"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; <span id="year"></span> Satwik Mahapatra.</p>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/data-inline.js"></script>
+<script src="js/store.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/edit.js"></script>
+<script src="js/main.js"></script>
+<script src="js/command-palette.js"></script>
+<script src="js/reading-time.js"></script>
+<script src="js/campus.js"></script>
+</body>
+</html>

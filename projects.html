@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){try{if(localStorage.getItem('ps_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Satwik Mahapatra</title>
+<meta name="description" content="Project write-ups spanning oncology, stem cell biology, and lab work, by an IISc undergraduate.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Projects — Satwik Mahapatra">
+<meta property="og:description" content="Project write-ups spanning oncology, stem cell biology, and lab work, by an IISc undergraduate.">
+<meta property="og:image" content="assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Projects — Satwik Mahapatra">
+<meta name="twitter:description" content="Project write-ups spanning oncology, stem cell biology, and lab work, by an IISc undergraduate.">
+<meta name="twitter:image" content="assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="brand">Satwik Mahapatra</a>
+    <ul class="nav-links">
+      <li><a href="index.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="cv.html">CV &amp; Achievements</a></li>
+      <li><a href="campus.html">Campus Life</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle day/night theme" title="Toggle day/night theme"></button>
+      <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="section" style="padding-bottom:0">
+  <div class="container">
+    <span class="eyebrow reveal">Project Gallery</span>
+    <h1 class="reveal">Things I've built, tried, and taken notes on</h1>
+    <p class="reveal" style="max-width:60ch">Mostly first-year explorations across oncology, stem cell biology, and lab skills. Click any title to open its full page.</p>
+    <div class="reveal" style="display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:1.5rem 0">
+      <div class="search-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="proj-search" placeholder="Search projects by title, tag, or summary...">
+      </div>
+      <div class="view-toggle" id="proj-view-toggle">
+        <button data-view="card">&#9638; Cards</button>
+        <button data-view="list">&#9776; List</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="card-grid" id="proj-grid"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-links">
+      <a href="projects.html">Projects</a>
+      <a href="blog.html">Blog</a>
+      <a href="cv.html">CV</a>
+      <a href="campus.html">Campus Life</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p>&copy; <span id="year"></span> Satwik Mahapatra.</p>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/data-inline.js"></script>
+<script src="js/store.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/edit.js"></script>
+<script src="js/main.js"></script>
+<script src="js/command-palette.js"></script>
+<script src="js/illustrations.js"></script>
+<script src="js/reading-time.js"></script>
+<script src="js/cards.js"></script>
+<script>
+  initCardListPage({
+    dataKey: 'projects', detailPage: 'project.html', gridId: 'proj-grid',
+    searchId: 'proj-search', addLabel: 'Add project', icon: '&#129516;', viewToggleId: 'proj-view-toggle'
+  });
+</script>
+</body>
+</html>

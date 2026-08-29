@@ -1,0 +1,24 @@
+{
+  "name": "Satwik Mahapatra",
+  "pronouns": "he/him",
+  "emojiLine": "🔬 🧬 📚 ☕",
+  "greeting": "Hello!",
+  "photo": "assets/profile.jpg.png",
+  "bioParagraphs": [
+    "I'm an undergraduate at the Indian Institute of Science (IISc), Bengaluru, having just completed my first year of the undergraduate programme. I'm broadly interested in understanding how cells lose — and sometimes regain — control over their own identity, with a particular fascination for the biology of cancer and stem cells. I want to understand the rules a cell follows (and breaks) as it decides what to become, what to stop becoming, and when it simply stops listening to the rest of the body.",
+    "My interest in this area is still taking shape through first-year coursework, reading groups, and early lab exposure at IISc. I'm especially drawn to oncology — how a single misregulated decision can cascade into a tumor — and to stem cell biology, where a similar kind of decision-making, run in reverse, becomes the basis of regeneration. Over the next few years I want to turn this curiosity into hands-on research, through lab rotations, journal clubs, and eventually a project of my own.",
+    "Outside of coursework, I'm an enthusiastic if slow reader, working through popular science, essays, and the occasional novel. I enjoy long walks around the IISc campus, quiet evenings in the library before exams, and conversations that start about biology and end up somewhere else entirely. This site is where I keep track of all of it — projects, notes, and life on campus."
+  ],
+  "interests": [
+    { "icon": "cell", "title": "Oncology", "text": "Understanding how cells break the rules that keep multicellular life in balance — and how we might make them play fair again.", "relatedTags": ["Oncology"] },
+    { "icon": "dna", "title": "Stem Cell Biology", "text": "Studying potency, differentiation, and regeneration — the biology of starting over.", "relatedTags": ["Stem Cell Biology"] },
+    { "icon": "microscope", "title": "Research", "text": "Hands-on lab work, journal clubs, and building the habits of a working scientist.", "relatedTags": ["Seminar", "Coursework", "Lab Skills", "Microscopy"] },
+    { "icon": "book", "title": "Reading & Writing", "text": "Turning what I learn into blog posts, notes, and half-baked hypotheses worth testing.", "relatedTags": ["Reflections", "Reading Notes", "Literature Review"] }
+  ],
+  "quote": "Biology is the study of what refuses to stay the same.",
+  "socials": {
+    "email": "satwik3105@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/satwik-mahapatra-748424413/",
+    "github": "https://github.com/satwik3105-art"
+  }
+}

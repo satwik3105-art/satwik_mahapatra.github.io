@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){try{if(localStorage.getItem('ps_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page not found — Satwik Mahapatra</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="brand">Satwik Mahapatra</a>
+    <ul class="nav-links">
+      <li><a href="index.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="cv.html">CV &amp; Achievements</a></li>
+      <li><a href="campus.html">Campus Life</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle day/night theme" title="Toggle day/night theme"></button>
+      <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<section class="section" style="padding-top:4.5rem;text-align:center">
+  <div class="container" style="max-width:52ch">
+    <div class="card-illustration reveal in" style="width:180px;height:180px;margin:0 auto 1.5rem;color:var(--ink-soft)" id="notfound-illustration"></div>
+    <span class="eyebrow reveal in">404</span>
+    <h1 class="reveal in">This page hasn't been discovered yet</h1>
+    <p class="reveal in" style="margin:0 auto 2rem">Whatever you were looking for isn't at this address — it may have moved, or the link might be off. Try the search below, or head back to a page that definitely exists.</p>
+    <div class="reveal in" style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap">
+      <a href="index.html" class="btn btn-primary">Back to About</a>
+      <button class="btn btn-ghost" id="notfound-search">Search the site (Ctrl/Cmd + K)</button>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; <span id="year"></span> Satwik Mahapatra.</p>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/data-inline.js"></script>
+<script src="js/store.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/edit.js"></script>
+<script src="js/main.js"></script>
+<script src="js/illustrations.js"></script>
+<script src="js/command-palette.js"></script>
+<script>
+  document.getElementById('notfound-illustration').innerHTML = getIllustration([]);
+  document.getElementById('notfound-search').addEventListener('click', ()=>{
+    document.getElementById('palette-trigger').click();
+  });
+</script>
+</body>
+</html>
