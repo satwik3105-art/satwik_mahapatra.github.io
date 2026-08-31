@@ -3,7 +3,7 @@ const ICONS = {
 };
 
 Promise.all([DataStore.load('site'), DataStore.load('posts').catch(()=>[])]).then(([site, posts])=>{
-  document.title = `${site.name} — Biology, IISc`;
+  document.title = site.name;
 
   setHtml('hero-greeting', site.greeting, 'greeting');
 

@@ -54,7 +54,11 @@
   function wireThemeToggle(){
     const btn = document.getElementById('theme-toggle');
     if (!btn) return;
-    btn.addEventListener('click', ()=>{
+    btn.addEventListener('click', (e)=> flipTheme(e.clientX, e.clientY));
+  }
+
+  function flipTheme(x, y){
+    const applyTheme = ()=>{
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       if (isDark){
         document.documentElement.removeAttribute('data-theme');
@@ -63,7 +67,32 @@
         document.documentElement.setAttribute('data-theme', 'dark');
         localStorage.setItem('ps_theme', 'dark');
       }
-    });
+    };
+
+    // Same-document View Transitions API: expand a circle from the button
+    // (or screen center, e.g. if triggered without a click point) to reveal
+    // the new theme, instead of an instant flip. Unsupported browsers (or
+    // prefers-reduced-motion) just apply the theme change directly.
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!document.startViewTransition || reduceMotion){
+      applyTheme();
+      return;
+    }
+
+    const cx = x != null ? x : window.innerWidth / 2;
+    const cy = y != null ? y : window.innerHeight / 2;
+    const endRadius = Math.hypot(
+      Math.max(cx, window.innerWidth - cx),
+      Math.max(cy, window.innerHeight - cy)
+    );
+
+    const transition = document.startViewTransition(applyTheme);
+    transition.ready.then(()=>{
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${cx}px ${cy}px)`, `circle(${endRadius}px at ${cx}px ${cy}px)`] },
+        { duration: 550, easing: 'cubic-bezier(.3,.7,.2,1)', pseudoElement: '::view-transition-new(root)' }
+      );
+    }).catch(()=>{});
   }
 
   function wireNav(){

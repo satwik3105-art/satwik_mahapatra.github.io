@@ -66,6 +66,18 @@
    keeping the plain body fade-in below as their transition. */
 @view-transition{ navigation: auto; }
 
+/* Same-document transition for the day/night toggle: suppress the default
+   cross-fade so only the JS-driven expanding-circle clip-path (see
+   flipTheme() in main.js) is visible, with the new theme's snapshot always
+   stacked above the old one regardless of which direction we're switching. */
+::view-transition-old(root),
+::view-transition-new(root){
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root){ z-index:1; }
+::view-transition-new(root){ z-index:2; }
+
 *,*::before,*::after{ box-sizing:border-box; }
 html{ scroll-behavior:smooth; font-size:18px; }
 body{
@@ -187,6 +199,22 @@ button, input, textarea, select{ font-family: inherit; }
   overflow:hidden; box-shadow: var(--shadow-lg);
 }
 #hero-photo-inner{ width:100%; height:100%; border-radius:50%; overflow:hidden; }
+
+/* ===== Pinned storytelling (About page) =====
+   The photo stays fixed in the viewport (position:sticky) while the bio and
+   interests scroll past beside it. */
+.story-grid{ display:grid; grid-template-columns: .85fr 1.15fr; gap:4rem; align-items:start; }
+.story-pin{ position:sticky; top:6.5rem; padding-bottom:2rem; }
+
+.story-content{ display:flex; flex-direction:column; gap:7rem; }
+.story-block{ min-height:1px; }
+.story-block .interest-grid{ margin-top:2rem; }
+
+@media (max-width: 860px){
+  .story-grid{ grid-template-columns:1fr; }
+  .story-pin{ position:static; padding-bottom:0; margin-bottom:2.5rem; }
+  .story-content{ gap:3.5rem; }
+}
 .hero-photo img, .hero-photo .placeholder{
   width:100%; height:100%; border-radius:50%; object-fit:cover; background:var(--bg-alt);
   display:flex; align-items:center; justify-content:center; color:#fff; font-family:var(--ff-head);
@@ -297,6 +325,15 @@ button, input, textarea, select{ font-family: inherit; }
 }
 .card-illustration svg{ width:58%; height:58%; }
 .card:hover .card-illustration{ transform: scale(1.08); color:var(--ink); }
+
+/* The illustration's strokes "draw themselves in" the first time the icon
+   scrolls into view (see prepareIllustrationDraw in illustrations.js), using
+   each path/shape's own measured length via the --len custom property. */
+.card-illustration svg [stroke="currentColor"]{
+  stroke-dasharray: var(--len, 260); stroke-dashoffset: var(--len, 260);
+  transition: stroke-dashoffset 1.1s cubic-bezier(.25,.7,.3,1);
+}
+.card-illustration svg [stroke="currentColor"].draw-in{ stroke-dashoffset: 0; }
 .card-body{ padding:1.3rem 1.4rem 1.6rem; display:flex; flex-direction:column; gap:.6rem; flex:1; }
 .card-date{ font-size:.78rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--violet-deep); }
 .card-title{
@@ -381,6 +418,14 @@ button, input, textarea, select{ font-family: inherit; }
    the pager cards) looked shrunken against the wide image above them. */
 .detail-hero{ padding:3.5rem 0 2rem; }
 .detail-hero .container{ max-width:760px; }
+.detail-hero .container.has-toc{ max-width:1040px; }
+.detail-layout{ display:block; }
+.container.has-toc .detail-layout{ display:grid; grid-template-columns:200px 760px; gap:2.5rem; align-items:start; }
+.detail-main{ min-width:0; }
+@media (max-width:900px){
+  .detail-hero .container.has-toc{ max-width:760px; }
+  .container.has-toc .detail-layout{ display:block; }
+}
 .detail-hero .card-tags{ margin-bottom:1rem; }
 .detail-hero h1{ font-size:clamp(1.8rem,4vw,2.6rem); }
 .detail-media{
@@ -402,15 +447,37 @@ button, input, textarea, select{ font-family: inherit; }
 }
 .copy-link-btn:hover{ background:var(--ink); color:var(--bg); }
 
-.detail-toc{
-  background:var(--bg-alt); border:1px solid var(--line); border-radius:var(--radius-sm); padding:1.2rem 1.5rem;
-  margin-bottom:2rem; font-size:.92rem;
+.detail-toc-rail{
+  font-size:.87rem; position:sticky; top:5.5rem; align-self:start;
+  max-height:calc(100vh - 7rem); overflow-y:auto; padding-right:.5rem;
 }
-.detail-toc strong{ display:block; margin-bottom:.5rem; font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); }
-.detail-toc ul{ display:flex; flex-direction:column; gap:.4rem; }
-.detail-toc a{ color:var(--ink); font-weight:600; }
-.detail-toc a:hover{ text-decoration:underline; }
-.detail-toc .toc-level-3{ padding-left:1.2rem; font-weight:500; }
+@media (max-width:900px){
+  .detail-toc-rail{ position:static; max-height:none; margin-bottom:2.5rem; padding-right:0; }
+}
+.toc-label{ font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft); font-weight:700; margin-bottom:.7rem; }
+.toc-track{ position:relative; }
+.toc-track::before{
+  content:""; position:absolute; left:5px; top:.75rem; bottom:.75rem; width:2px;
+  background:var(--line); border-radius:2px;
+}
+.toc-progress{
+  position:absolute; left:5px; top:.75rem; width:2px; height:0%; background:var(--ink); border-radius:2px;
+  transition: height .12s linear; z-index:1;
+}
+.toc-node{
+  position:relative; z-index:2; display:flex; align-items:center; gap:.7em; padding:.32rem 0;
+  color:var(--ink-soft); font-weight:600; text-decoration:none; transition: color .2s ease;
+}
+.toc-node:hover{ color:var(--ink); }
+.toc-node:hover .toc-dot{ border-color:var(--ink); }
+.toc-dot{
+  flex:0 0 auto; width:10px; height:10px; border-radius:50%; background:var(--bg);
+  border:2px solid var(--line); transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.toc-node.active{ color:var(--ink); }
+.toc-node.active .toc-dot{ background:var(--ink); border-color:var(--ink); transform:scale(1.2); }
+.toc-node.toc-sub{ padding-left:1.7rem; font-weight:500; font-size:.9em; }
+.toc-node.toc-sub.active{ text-decoration:underline; text-underline-offset:.2em; }
 
 .related-block{ margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid var(--line); }
 .related-block strong{ display:block; font-size:.9rem; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-soft); margin-bottom:.6rem; }

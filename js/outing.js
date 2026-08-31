@@ -27,7 +27,7 @@ function fmtDate(d){
 }
 
 function render(){
-  document.title = `${outing.title} — ${window.PS_CONFIG.SITE_NAME}`;
+  document.title = outing.title;
   const photos = outing.photos || [];
   const rt = typeof readingTime === 'function' ? readingTime(outing) : { label: '' };
 

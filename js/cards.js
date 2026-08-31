@@ -143,6 +143,7 @@ function initCardListPage({ dataKey, detailPage, gridId, searchId, addLabel, ico
     }
 
     if (window.PS_scanReveals) window.PS_scanReveals();
+    if (window.prepareIllustrationDraw) prepareIllustrationDraw(grid);
   }
 
   function escapeHtml(s){

@@ -21,7 +21,7 @@ function initDetailPage({ dataKey, listPage, listLabel, relatedKey, relatedPage,
     const next = sorted[index + 1]; // older
     const thisPage = location.pathname.split('/').pop();
 
-    document.title = `${item.title} — ${window.PS_CONFIG.SITE_NAME}`;
+    document.title = item.title;
     const fmt = new Date(item.date).toLocaleDateString(undefined, { year:'numeric', month:'long', day:'numeric' });
     const rt = readingTime(item);
 
@@ -61,29 +61,45 @@ function initDetailPage({ dataKey, listPage, listLabel, relatedKey, relatedPage,
         </ol>
       </details>` : '';
 
+    root.classList.toggle('has-toc', toc.length > 0);
     root.innerHTML = `
-      <div class="detail-topline reveal in">
-        <a class="back-link" href="${listPage}">&larr; Back to ${listLabel}</a>
-        <button class="copy-link-btn" id="copy-link-btn" title="Copy link to this page">&#128279; Copy link</button>
+      <div class="detail-layout">
+        ${toc.length ? `<nav class="detail-toc-rail reveal in" aria-label="Table of contents">
+          <div class="toc-label">Contents</div>
+          <div class="toc-track">
+            <div class="toc-progress"></div>
+            ${toc.map(h=> h.level === 3
+              ? `<a class="toc-node toc-sub" href="#${h.id}" data-toc-target="${h.id}"><span class="toc-text">${h.text}</span></a>`
+              : `<a class="toc-node" href="#${h.id}" data-toc-target="${h.id}"><span class="toc-dot"></span><span class="toc-text">${h.text}</span></a>`
+            ).join('')}
+          </div>
+        </nav>` : ''}
+        <div class="detail-main">
+          <div class="detail-topline reveal in">
+            <a class="back-link" href="${listPage}">&larr; Back to ${listLabel}</a>
+            <button class="copy-link-btn" id="copy-link-btn" title="Copy link to this page">&#128279; Copy link</button>
+          </div>
+          <h1 class="reveal in" data-editable data-field="title">${item.title}</h1>
+          <p class="detail-meta reveal in">${fmt} &middot; ${rt.label}</p>
+          <div class="detail-media reveal in" style="view-transition-name:${cssIdent(dataKey, item.id)}">${item.image ? `<img src="${item.image}" alt="">` : `<div class="card-illustration">${getIllustration(item.tags)}</div>`}</div>
+          ${seriesHtml}
+          <div class="detail-body reveal in" data-editable data-field="body">${bodyHtml}</div>
+          ${referencesHtml}
+          ${related.length ? `
+            <div class="related-block reveal in">
+              <strong>${relatedLabel || 'Related'} &rarr;</strong>
+              <ul>${related.map(r=> `<li><a href="${relatedPage}?id=${encodeURIComponent(r.id)}">${r.title}</a></li>`).join('')}</ul>
+            </div>` : ''}
+          ${(prev || next) ? `<div class="detail-pager reveal in">
+            ${prev ? `<a class="detail-pager-link" href="${thisPage}?id=${encodeURIComponent(prev.id)}"><span>&larr; Newer</span><strong>${prev.title}</strong></a>` : ''}
+            ${next ? `<a class="detail-pager-link align-right" href="${thisPage}?id=${encodeURIComponent(next.id)}"><span>Older &rarr;</span><strong>${next.title}</strong></a>` : ''}
+          </div>` : ''}
+        </div>
       </div>
-      <h1 class="reveal in" data-editable data-field="title">${item.title}</h1>
-      <p class="detail-meta reveal in">${fmt} &middot; ${rt.label}</p>
-      <div class="detail-media reveal in" style="view-transition-name:${cssIdent(dataKey, item.id)}">${item.image ? `<img src="${item.image}" alt="">` : `<div class="card-illustration">${getIllustration(item.tags)}</div>`}</div>
-      ${seriesHtml}
-      ${toc.length ? `<nav class="detail-toc reveal in"><strong>Contents</strong><ul>${toc.map(h=>`<li class="toc-level-${h.level}"><a href="#${h.id}">${h.text}</a></li>`).join('')}</ul></nav>` : ''}
-      <div class="detail-body reveal in" data-editable data-field="body">${bodyHtml}</div>
-      ${referencesHtml}
-      ${related.length ? `
-        <div class="related-block reveal in">
-          <strong>${relatedLabel || 'Related'} &rarr;</strong>
-          <ul>${related.map(r=> `<li><a href="${relatedPage}?id=${encodeURIComponent(r.id)}">${r.title}</a></li>`).join('')}</ul>
-        </div>` : ''}
-      ${(prev || next) ? `<div class="detail-pager reveal in">
-        ${prev ? `<a class="detail-pager-link" href="${thisPage}?id=${encodeURIComponent(prev.id)}"><span>&larr; Newer</span><strong>${prev.title}</strong></a>` : ''}
-        ${next ? `<a class="detail-pager-link align-right" href="${thisPage}?id=${encodeURIComponent(next.id)}"><span>Older &rarr;</span><strong>${next.title}</strong></a>` : ''}
-      </div>` : ''}
     `;
     if (window.PS_scanReveals) window.PS_scanReveals();
+    if (window.prepareIllustrationDraw) prepareIllustrationDraw(root);
+    initTocScrollspy(root);
     Editable.apply();
     Editable.registerSave(async ()=>{
       const fields = Editable.readEditableFields(root);
@@ -122,6 +138,48 @@ function buildTocAndBody(bodyHtml){
     toc.push({ id, text: h.textContent, level: h.tagName === 'H2' ? 2 : 3 });
   });
   return { html: wrap.innerHTML, toc };
+}
+
+// Drives the self-drawing "reading path" table of contents: fills the
+// vertical line as you scroll through the post, and highlights whichever
+// heading's section you're currently in (mirrors the CV timeline's progress
+// bar so the two line-art motifs read as the same visual language).
+function initTocScrollspy(root){
+  const track = root.querySelector('.toc-track');
+  if (!track) return;
+  const progress = track.querySelector('.toc-progress');
+  const nodes = Array.from(track.querySelectorAll('.toc-node'));
+  const headings = nodes.map(n=> document.getElementById(n.dataset.tocTarget)).filter(Boolean);
+  if (!headings.length) return;
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    let ticking = false;
+    const update = ()=>{
+      const first = headings[0].getBoundingClientRect().top + window.scrollY;
+      const last = headings[headings.length - 1].getBoundingClientRect().top + window.scrollY;
+      const span = Math.max(last - first, 1);
+      const scrolled = window.scrollY + window.innerHeight * 0.3 - first;
+      const pct = Math.min(Math.max(scrolled / span, 0), 1) * 100;
+      progress.style.height = pct + '%';
+      ticking = false;
+    };
+    update();
+    window.addEventListener('scroll', ()=>{ if (!ticking){ requestAnimationFrame(update); ticking = true; } }, { passive: true });
+    window.addEventListener('resize', update);
+  }
+
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if (!entry.isIntersecting) return;
+        const node = nodes.find(n=> n.dataset.tocTarget === entry.target.id);
+        if (!node) return;
+        nodes.forEach(n=> n.classList.remove('active'));
+        node.classList.add('active');
+      });
+    }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+    headings.forEach(h=> io.observe(h));
+  }
 }
 
 function escapeHtmlDetail(s){

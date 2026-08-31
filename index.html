@@ -4,9 +4,9 @@
 <script>(function(){try{if(localStorage.getItem('ps_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Satwik Mahapatra — Biology, IISc</title>
+<title>Satwik Mahapatra</title>
+<link rel="icon" href="data:,">
 <meta name="description" content="Personal portfolio of Satwik Mahapatra, undergraduate at IISc exploring oncology and stem cell biology.">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Satwik Mahapatra — Biology, IISc">
 <meta property="og:description" content="Personal portfolio of Satwik Mahapatra, undergraduate at IISc exploring oncology and stem cell biology.">
@@ -39,36 +39,45 @@
   </div>
 </nav>
 
-<header class="hero section">
-  <div class="container hero-grid">
-    <div>
-      <span class="eyebrow reveal">About Me</span>
-      <h1 class="reveal" id="hero-greeting" data-editable data-field="greeting">Hello!</h1>
-      <p class="lead reveal" id="hero-intro-line"></p>
-      <div id="hero-bio-paragraphs"></div>
-      <div class="hero-actions reveal">
-        <a href="projects.html" class="btn btn-primary">See my projects</a>
-        <a href="cv.html" class="btn btn-ghost">View CV</a>
-      </div>
-      <div class="chip-row reveal" id="hero-socials"></div>
-    </div>
-    <div class="reveal">
+<section class="story section">
+  <div class="container story-grid">
+
+    <div class="story-pin">
       <div class="hero-photo">
         <div id="hero-photo-inner"></div>
       </div>
     </div>
+
+    <div class="story-content">
+
+      <div class="story-block">
+        <span class="eyebrow reveal">About Me</span>
+        <h1 class="reveal" id="hero-greeting" data-editable data-field="greeting">Hello!</h1>
+        <p class="lead reveal" id="hero-intro-line"></p>
+        <div id="hero-bio-paragraphs"></div>
+        <div class="hero-actions reveal">
+          <a href="projects.html" class="btn btn-primary">See my projects</a>
+          <a href="cv.html" class="btn btn-ghost">View CV</a>
+        </div>
+        <div class="chip-row reveal" id="hero-socials"></div>
+      </div>
+
+      <div class="story-block">
+        <div class="section-head">
+          <div>
+            <h2>What pulls me in</h2>
+            <p>The corners of biology I keep coming back to.</p>
+          </div>
+        </div>
+        <div class="interest-grid reveal-stagger" id="interest-grid"></div>
+      </div>
+
+    </div>
   </div>
-</header>
+</section>
 
 <section class="section">
   <div class="container">
-    <div class="section-head">
-      <div>
-        <h2>What pulls me in</h2>
-        <p>The corners of biology I keep coming back to.</p>
-      </div>
-    </div>
-    <div class="interest-grid reveal-stagger" id="interest-grid"></div>
     <div class="about-quote reveal" id="about-quote"></div>
   </div>
 </section>

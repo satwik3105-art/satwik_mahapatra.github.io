@@ -99,3 +99,31 @@ function getIllustration(tags){
   }
   return PS_ILLUSTRATIONS.dna;
 }
+
+// Makes a freshly-inserted illustration "draw itself in" with a stroke
+// animation the first time it scrolls into view, instead of just fading in
+// with the rest of the card. Call this once after inserting new
+// .card-illustration markup into the page (cards.js, detail.js).
+const __iconDrawObserver = ('IntersectionObserver' in window)
+  ? new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if (entry.isIntersecting){
+          entry.target.classList.add('draw-in');
+          __iconDrawObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 })
+  : null;
+
+function prepareIllustrationDraw(root){
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const shapes = (root || document).querySelectorAll('.card-illustration svg [stroke="currentColor"]:not([data-draw-ready])');
+  shapes.forEach(el=>{
+    el.setAttribute('data-draw-ready', '1');
+    let len = 220;
+    try{ len = el.getTotalLength(); }catch(e){ /* not a geometry element */ }
+    el.style.setProperty('--len', len);
+    if (__iconDrawObserver) __iconDrawObserver.observe(el);
+    else el.classList.add('draw-in');
+  });
+}
