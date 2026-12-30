@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV · Satwik Mahapatra</title>
+<meta name="claude:search" content="The CV page of a biology undergraduate at IISc Bengaluru, styled like an old sea-voyage story: serif capitals, an engraved sailing ship riding line-drawn waves under soft window-light shadows, and a timeline the ship sails down as you scroll. Includes a PDF download.">
+<script>try{if(localStorage.getItem('theme')==='night')document.documentElement.classList.add('night')}catch(e){}</script>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/fx.css">
+<link rel="stylesheet" href="css/cv.css">
+</head>
+<body data-page="cv">
+<main id="main">
+  <section class="sea">
+    <div class="wrap">
+      <div>
+        <h1>My path<br>so far</h1>
+        <p class="lede">A running timeline of coursework, milestones and achievements, most recent first.</p>
+        <div class="pill-row"><a class="pill solid" data-pdf href="assets/Satwik_Mahapatra_CV.pdf" download>Download CV (PDF)</a><a class="pill" data-pdf href="assets/Satwik_Mahapatra_CV.pdf" target="_blank" rel="noopener">Preview</a></div>
+      </div>
+      <img class="ship engraving" src="img/portfolio/ship.webp" alt="Engraving of HMS Beagle under sail">
+    </div>
+    <svg class="waves" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+  </section>
+  <section class="voyage">
+    <div class="wrap grid">
+      <div class="mast" aria-hidden="true"><img class="engraving" src="img/portfolio/ship.webp" alt=""></div>
+      <div id="legs"></div>
+    </div>
+    <div class="wrap harbour"><p>The full record, with courses and grades, is in the PDF.</p><a class="pill" data-pdf href="assets/Satwik_Mahapatra_CV.pdf" download>Download CV (PDF)</a></div>
+    <p class="wrap credit">Engraving: HMS Beagle in the Straits of Magellan, Popular Science Monthly vol. 36, public domain.</p>
+  </section>
+</main>
+
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/site.js"></script>
+<script src="js/fx/index.js"></script>
+<script src="js/cv.js"></script>
+</body>
+</html>

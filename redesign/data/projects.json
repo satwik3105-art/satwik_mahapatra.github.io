@@ -1,0 +1,47 @@
+[
+  {
+    "id": "proj-1",
+    "title": "Modeling Stem Cell Fate Decisions",
+    "date": "2026-06-15",
+    "image": "",
+    "tags": ["Stem Cell Biology", "Computational"],
+    "summary": "A simple computational exploration of how stem cells commit to a lineage, inspired by Waddington's landscape.",
+    "body": "<p>This project began as a way to make sense of Waddington's epigenetic landscape beyond the textbook diagram. I built a small simulation of a bistable gene-regulatory network to see how noise and signaling gradients push a virtual stem cell toward one fate or another.</p><p>The bigger question I kept circling back to: how much of \"decision-making\" in a cell is really just the geometry of an energy landscape, and how much is genuinely regulated? I don't have a clean answer yet — that's the point of a first-year project.</p>"
+  },
+  {
+    "id": "proj-2",
+    "title": "Reading Group Notes: Hallmarks of Cancer",
+    "date": "2026-07-02",
+    "image": "",
+    "tags": ["Oncology", "Literature Review"],
+    "summary": "Structured notes and open questions from working through Hanahan & Weinberg's Hallmarks of Cancer.",
+    "body": "<p>I went through the classic \"Hallmarks of Cancer\" framework hallmark by hallmark, pairing each one with a recent paper that either supports or complicates it.</p><p>What stood out most was how much the newer hallmarks (avoiding immune destruction, genome instability) reframe cancer as an evolutionary process happening in real time inside a single body — not just a genetic accident.</p>"
+  },
+  {
+    "id": "proj-3",
+    "title": "IISc Campus Microscopy Club — Sample Prep Notes",
+    "date": "2026-08-10",
+    "image": "",
+    "tags": ["Lab Skills", "Microscopy"],
+    "summary": "Documenting a beginner's workflow for tissue sample preparation and imaging as part of a student microscopy club.",
+    "body": "<p>A running log of what actually works (and what doesn't) when preparing and imaging samples as a first-year student still learning bench technique. Includes staining protocols, common mistakes, and annotated images.</p>"
+  },
+  {
+    "id": "proj-4",
+    "title": "Mapping Tumor-Immune Interactions from Public Datasets",
+    "date": "2026-08-18",
+    "image": "",
+    "tags": ["Oncology", "Immunology", "Computational"],
+    "summary": "A small side project re-analyzing publicly available single-cell datasets to look at how immune cells cluster around tumor tissue.",
+    "body": "<p>Using a publicly available single-cell RNA-seq dataset, I tried to reproduce a simplified version of the immune-cell clustering patterns described in a couple of recent papers on the tumor microenvironment.</p><p>It was as much a lesson in data wrangling as it was in biology, but it left me with a much better intuition for what \"the immune landscape of a tumor\" actually means beyond the phrase.</p>"
+  },
+  {
+    "id": "proj-5",
+    "title": "A Beginner's Literature Map of Neural Stem Cells",
+    "date": "2026-07-25",
+    "image": "",
+    "tags": ["Neuroscience", "Stem Cell Biology", "Literature Review"],
+    "summary": "Where neuroscience and stem cell biology overlap: a reading map of adult neurogenesis and neural stem cell niches.",
+    "body": "<p>Adult neurogenesis sits right at the intersection of two things I find interesting, so I put together a small literature map tracing how neural stem cell niches are maintained, and what triggers them to activate.</p><p>This was more of an orientation exercise than original research — a way of learning the vocabulary of a field adjacent to my main interests.</p>"
+  }
+]

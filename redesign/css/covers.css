@@ -1,0 +1,158 @@
+/* Post covers: every long reading note opens on its own reference, full bleed, before the Abyssal article.
+   Each block names the screenshot it replicates. */
+.cover { position: relative; z-index: 6; min-height: min(100dvh, 980px); overflow: hidden; isolation: isolate; color: #fff; }
+.cover .scroll-cue { position: absolute; right: clamp(16px, 3vw, 40px); bottom: 22px; z-index: 6; font: 500 11px/1.4 var(--f-web); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; display: flex; gap: 10px; align-items: center; }
+.cover .scroll-cue i { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid currentColor; border-radius: 50%; font-style: normal; transition: scale .15s ease-out; }
+.cover .scroll-cue:active i { scale: .97; }
+.cover .credit { position: absolute; left: clamp(16px, 3vw, 40px); bottom: 14px; z-index: 6; font: 11px/1.4 var(--f-mono); opacity: .7; max-width: 46ch; }
+.cover [data-in] { opacity: 0; translate: 0 24px; scale: .97; transition: opacity 1s var(--ease-out), translate 1s var(--ease-out), scale 1s var(--ease-out); transition-delay: var(--d, 0ms); }
+.cover.on [data-in] { opacity: 1; translate: 0 0; scale: 1; }
+@media (prefers-reduced-motion: reduce) { .cover [data-in] { opacity: 1; translate: none; scale: none; transition: none; } }
+
+/* ---- Demise (190234): black grain poster, Didone caps, cut-out statue, orbit ellipses, boxed notes ---- */
+.c-demise { background: #0b0b0c url("../img/covers/darkgrain.jpg") center/cover; color: #ece6da; }
+.c-demise h1 { position: absolute; inset: 4vh 0 auto; text-align: center; font: 400 clamp(64px, 13vw, 210px)/.9 var(--f-didone); letter-spacing: .02em; }
+.c-demise .figure { position: absolute; left: 50%; bottom: 0; height: 82%; translate: -50% 0; filter: grayscale(1) contrast(1.15); }
+.c-demise svg.orbits { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.c-demise .box { position: absolute; border: 1px solid #ece6da; padding: 14px 16px; font: 400 15px/1.35 var(--f-didone); text-transform: uppercase; letter-spacing: .04em; max-width: 24ch; }
+.c-demise .box.l { left: 6vw; top: 34%; } .c-demise .box.r { right: 4vw; bottom: 8%; text-transform: none; font-style: italic; font-size: 18px; }
+.c-demise .vert { position: absolute; left: 3vw; top: 22%; writing-mode: vertical-rl; rotate: 180deg; font: 400 13px var(--f-didone); letter-spacing: .3em; text-transform: uppercase; }
+
+/* ---- WEIN / SANS (185640): newsprint collage, black bars, halftone portrait, blobs, arrow, grid ---- */
+.c-wein { background: #e9e7e1 url("../img/covers/wein_paper.jpg") center/cover; color: #111; }
+.c-wein .big1 { position: absolute; left: 0; top: 16%; background: #111; color: #e9e7e1; font: 900 clamp(70px, 12vw, 190px)/.86 var(--f-sans); padding: .04em .12em; letter-spacing: -.02em; }
+.c-wein .big2 { position: absolute; right: 0; top: 52%; background: #cfccc5; color: #111; font: 800 clamp(54px, 8vw, 130px)/.9 var(--f-sans); padding: .06em .2em; }
+.c-wein .portrait { position: absolute; left: 30%; top: 30%; width: min(44vw, 620px); filter: grayscale(1) contrast(1.2); mix-blend-mode: multiply; }
+.c-wein .blob { position: absolute; border-radius: 50%; background: #111; }
+.c-wein .arrow { position: absolute; right: 5vw; top: 34%; width: clamp(80px, 9vw, 140px); }
+.c-wein .cols { position: absolute; left: 4vw; bottom: 6%; columns: 3; column-gap: 18px; width: min(46vw, 640px); font: 10.5px/1.35 var(--f-didone); text-align: justify; color: #222; }
+.c-wein .grid { position: absolute; right: 8vw; bottom: 8%; width: 180px; height: 120px; background: linear-gradient(#111 1px, transparent 1px) 0 0/30px 30px, linear-gradient(90deg, #111 1px, transparent 1px) 0 0/30px 30px; opacity: .8; }
+.c-wein .ticks { position: absolute; left: 0; right: 0; top: 2.5%; height: 10px; background: repeating-linear-gradient(90deg, #111 0 14px, transparent 14px 22px); }
+
+/* ---- IT SMELLS LIKE GINGER (225112): blue ground, red condensed stack, face peeking at the bottom ---- */
+.c-ginger { background: #1d4f9e; }
+.c-ginger h1 { position: absolute; left: 6vw; top: 6vh; z-index: 2; font: 400 clamp(84px, 15vw, 250px)/.86 var(--f-poster); color: #e8262d; text-transform: uppercase; letter-spacing: -.005em; }
+.c-ginger h1 span { display: block; }
+.c-ginger .face { position: absolute; left: 50%; bottom: 0; width: min(70vw, 980px); height: 46%; object-fit: cover; object-position: 50% 30%; translate: -50% 0; z-index: 1; }
+.c-ginger .sub { position: absolute; right: 6vw; top: 12vh; max-width: 28ch; font: 500 16px/1.45 var(--f-web); color: #f3e8e0; }
+
+/* ---- ReVision (191239): photo, huge white grotesk with a figure-eight, white subtitle ---- */
+.c-revision { background: #8a7b86 url("../img/covers/revision_lotus.jpg") center/cover; }
+.c-revision h1 { position: absolute; left: 5vw; top: 9vh; font: 900 clamp(70px, 13vw, 220px)/.9 var(--f-sans); letter-spacing: -.04em; display: flex; align-items: center; gap: .02em; }
+.c-revision h1 .eight { display: inline-grid; grid-template-rows: 1fr 1fr; height: .78em; width: .42em; }
+.c-revision h1 .eight i { background: #fff; border-radius: 50%; display: block; }
+.c-revision .sub { position: absolute; left: 5.4vw; top: calc(9vh + clamp(70px, 13vw, 220px) * .95); font: 700 clamp(22px, 2.6vw, 40px)/1.1 var(--f-sans); }
+
+/* ---- Fragment Tower (230647): clean blue sky, Didone caps left, tracked captions, assembling object ---- */
+.c-fragment { background: #4a90cf url("../img/fx/frag-sky.jpg") center/cover; }
+.c-fragment h1 { position: absolute; left: 5vw; top: 22%; font: 400 clamp(54px, 7vw, 116px)/.92 var(--f-didone); letter-spacing: -.01em; text-transform: uppercase; }
+.c-fragment .tr { font: 500 11px/1.9 var(--f-web); letter-spacing: .32em; text-transform: uppercase; }
+.c-fragment .tr.a { position: absolute; left: 5.2vw; top: calc(22% + clamp(54px, 7vw, 116px) * 2.05); }
+.c-fragment .tr.b { position: absolute; right: 5vw; bottom: 22%; text-align: left; }
+.c-fragment .tr.c { position: absolute; left: 5.2vw; bottom: 9%; letter-spacing: .18em; font-size: 10px; }
+.c-fragment .tr::after { content: ""; display: block; width: 18px; height: 1px; background: currentColor; margin-top: 10px; }
+.c-fragment .obj { position: absolute; left: 60%; top: 50%; translate: -50% -50%; width: min(42vw, 560px); }
+
+/* ---- Swiss Punk (185554): concrete, big grotesk, letters on an arc, grid squares, arrow ---- */
+.c-swiss { background: #d2d1cd url("../img/covers/swiss_concrete.jpg") center/cover; color: #0d0d0d; }
+.c-swiss h1 { position: absolute; left: 4vw; top: 6vh; font: 700 clamp(70px, 12vw, 200px)/.9 var(--f-sans); letter-spacing: -.045em; }
+.c-swiss h1 .drop { display: inline-block; translate: 0 .28em; rotate: 18deg; }
+.c-swiss .arc { position: absolute; left: 22vw; top: 42%; width: 52vw; height: 40vh; font: 700 clamp(34px, 5vw, 76px) var(--f-sans); }
+.c-swiss .arc span { position: absolute; }
+.c-swiss .squares { position: absolute; left: 6vw; bottom: 8%; display: grid; grid-template-columns: repeat(4, 46px); grid-auto-rows: 46px; }
+.c-swiss .squares i { border: 2px solid #0d0d0d; margin: -1px; }
+.c-swiss .squares i.x { border-color: transparent; }
+.c-swiss .arrow { position: absolute; right: 12vw; bottom: 10%; width: clamp(120px, 15vw, 230px); }
+.c-swiss .rule { position: absolute; background: #0d0d0d; }
+
+/* ---- Sound & Vision (191248): photo, title echoed above and below, white grotesk ---- */
+.c-sv { background: #6f8fb2 url("../img/covers/sv_jelly.jpg") center/cover; }
+.c-sv .stack { position: absolute; left: 3vw; right: 3vw; top: 12vh; font: 700 clamp(56px, 10.5vw, 176px)/.86 var(--f-sans); letter-spacing: -.03em; white-space: nowrap; }
+.c-sv .stack span { display: block; height: .62em; overflow: hidden; opacity: .95; }
+.c-sv .stack span.full { height: auto; }
+.c-sv .stack span.up { display: flex; align-items: flex-end; } .c-sv .stack span.up b { translate: 0 .38em; }
+.c-sv .stack b { font-weight: inherit; display: block; }
+.c-sv .sub { position: absolute; left: 3.2vw; bottom: 9vh; font: 700 clamp(22px, 2.6vw, 42px) var(--f-sans); }
+
+/* ---- Big graffiti (225105): yellow panel + halftone photo, red panel with outlined piece over sky ---- */
+.c-graffiti { display: grid; grid-template-rows: 1fr 1fr; background: #e7c12e; color: #111; }
+.c-graffiti .top { position: relative; overflow: hidden; }
+.c-graffiti .top img { position: absolute; right: 0; bottom: 0; height: 74%; mix-blend-mode: multiply; }
+.c-graffiti h1 { position: absolute; left: 4vw; top: 3vh; z-index: 2; font: 400 clamp(80px, 13vw, 220px)/.9 var(--f-graffiti); rotate: -4deg; }
+.c-graffiti .bot { position: relative; overflow: hidden; background: linear-gradient(#e2373b 0 64%, #9fd0ef 64%); }
+.c-graffiti .piece { position: absolute; left: 50%; top: 36%; translate: -50% -50%; rotate: -6deg; font: 400 clamp(70px, 11vw, 190px)/.9 var(--f-graffiti); color: #e2373b; -webkit-text-stroke: 4px #fff; paint-order: stroke fill; text-shadow: 8px 8px 0 #7b0d14; white-space: nowrap; }
+.c-graffiti .sub { position: absolute; left: 4vw; bottom: 6vh; z-index: 2; font: 600 15px/1.4 var(--f-web); max-width: 34ch; color: #102030; }
+
+/* ---- Data is God (191604): black, letters made of drawings, tiny serif side labels ---- */
+.c-data { background: #0d0d0e; display: grid; place-items: center; }
+.c-data .words { display: grid; justify-items: center; gap: 1.5vh; width: min(52vw, 640px); }
+.c-data .words img { width: 100%; height: auto; filter: invert(1) brightness(.9); mix-blend-mode: screen; }
+.c-data .words img.is { width: 34%; }
+.c-data .side { position: absolute; top: 50%; font: 400 13px var(--f-didone); letter-spacing: .12em; color: #bdbab3; }
+.c-data .side.l { left: 4vw; } .c-data .side.r { right: 4vw; }
+
+/* ---- TENDER / PRESSURE (230918): B/W grain grid, repeated light grotesk, statue heads, date ---- */
+.c-tender { background: #0b0b0b; color: #f4f4f1; display: grid; grid-template-columns: .9fr 1.4fr 1fr; grid-template-rows: auto 1fr auto; gap: 6px; padding: 6px; }
+.c-tender > * { position: relative; overflow: hidden; background: #141414; }
+.c-tender .date { grid-row: 1 / 3; display: grid; place-items: center; font: 300 clamp(64px, 9vw, 150px)/1 var(--f-tight); writing-mode: vertical-rl; rotate: 180deg; }
+.c-tender .rep { grid-column: 2 / 4; font: 300 clamp(42px, 6.4vw, 108px)/.86 var(--f-tight); letter-spacing: -.02em; text-align: right; padding: 0 1vw; }
+.c-tender .heads { background: #e9e9e6; }
+.c-tender .heads img { position: absolute; bottom: 0; height: 104%; left: 50%; translate: -50% 0; filter: grayscale(1) contrast(1.25); }
+.c-tender .side { display: grid; align-content: end; padding: 14px; }
+.c-tender .side b { font: 300 clamp(36px, 4.4vw, 70px)/.9 var(--f-tight); }
+.c-tender .foot { grid-column: 1 / 4; display: flex; justify-content: space-between; align-items: end; gap: 20px; padding: 10px 14px; background: #f4f4f1; color: #0b0b0b; }
+.c-tender .foot h1 { font: 400 clamp(40px, 6vw, 96px)/.9 var(--f-tight); letter-spacing: -.02em; }
+.c-tender .foot p { font: 500 12px/1.35 var(--f-tight); max-width: 34ch; text-transform: uppercase; }
+.c-tender .foot .star { font: 200 70px/1 var(--f-tight); }
+
+/* ---- Mended in Gold (231932): night ground, warm serif caps, gold seams ---- */
+.c-mended { background: radial-gradient(70% 70% at 70% 55%, #1b2233, #07090f 70%); color: #efe4cc; }
+.c-mended h1 { position: absolute; left: 6vw; top: 18%; font: 400 clamp(64px, 9vw, 150px)/.88 var(--f-didone); text-transform: uppercase; letter-spacing: -.01em; }
+.c-mended h1 em { font-style: normal; color: #e4b45a; }
+.c-mended .stone { position: absolute; right: 6vw; top: 50%; translate: 0 -50%; width: min(44vw, 640px); filter: drop-shadow(0 30px 40px rgb(0 0 0 / .6)); }
+.c-mended .sub { position: absolute; left: 6.2vw; bottom: 16%; max-width: 36ch; font: italic 400 20px/1.4 var(--f-serif); color: #d9ceb8; }
+
+/* ---- Tropicália (225147): rays, framed poster, plate in the centre, banner title ---- */
+.c-trop { background: #1e8a6e; padding: clamp(12px, 2vw, 26px); }
+.c-trop .frame { position: absolute; inset: clamp(12px, 2vw, 26px); background: #e8403a url("../img/covers/tropicalia_rays.jpg") center/cover; border: 6px solid #1d1d1b; overflow: hidden; }
+.c-trop .plate { position: absolute; left: 50%; bottom: 4%; height: 78%; translate: -50% 0; }
+.c-trop h1 { position: absolute; left: 50%; top: 5%; translate: -50% 0; z-index: 2; background: #1e8a6e; color: #fff6df; font: 400 clamp(44px, 7vw, 118px)/1 var(--f-block); padding: .08em .3em; border: 5px solid #1d1d1b; box-shadow: 8px 8px 0 #1d1d1b; white-space: nowrap; }
+.c-trop .date { position: absolute; left: 50%; bottom: 3%; translate: -50% 0; z-index: 2; background: #1d1d1b; color: #f6c430; font: 400 clamp(18px, 2vw, 28px) var(--f-block); padding: .2em .6em; }
+
+/* ---- Eco HUD (225935): aerial photo in a rounded window, thin rings with readouts ---- */
+.c-hud { background: #0f1512; }
+.c-hud .win { position: absolute; inset: 14px; border-radius: 28px; overflow: hidden; background: url("../img/covers/hud_aerial.jpg") center/cover; }
+.c-hud svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.c-hud .read { position: absolute; font: 300 clamp(28px, 3.4vw, 54px)/1 var(--f-web); color: #f2f7f2; }
+.c-hud .read small { display: block; font: 500 11px/1.4 var(--f-web); letter-spacing: .14em; text-transform: uppercase; opacity: .8; margin-top: 6px; }
+.c-hud h1 { position: absolute; left: 4vw; bottom: 12vh; font: 300 clamp(40px, 5.4vw, 88px)/1 var(--f-web); letter-spacing: -.02em; max-width: 14ch; }
+
+/* ---- Late Sets (231034): cream, huge teal serif, pink halftone, teal panel with mono lines ---- */
+.c-late { background: #f3e2d4; color: #126b6b; }
+.c-late .ht { position: absolute; right: 0; top: 0; height: 100%; width: 62%; object-fit: cover; mix-blend-mode: multiply; }
+.c-late h1 { position: absolute; left: 2vw; top: 12vh; font: 400 clamp(90px, 15vw, 250px)/.84 var(--f-soft); letter-spacing: -.035em; z-index: 2; }
+.c-late .panel { position: absolute; left: 0; bottom: 0; width: min(44vw, 560px); background: #126b6b; color: #f3e2d4; padding: 22px 24px 60px; font: 14px/1.55 var(--f-mono); z-index: 2; }
+.c-late .panel b { display: block; font-weight: 500; margin-bottom: 10px; }
+
+/* ---- stage covers (RIBBON 231049, MOVE FREELY 232130) are built by js/fx/ribbon.js ---- */
+.cover[data-fx="stage"] { min-height: min(100dvh, 980px); }
+
+/* phones: covers keep their idea, re-stacked */
+@media (max-width: 720px) {
+  .cover { min-height: 92dvh; }
+  .c-demise .box, .c-demise .vert, .c-wein .cols, .c-wein .grid, .c-swiss .squares, .c-data .side, .c-tender .side { display: none; }
+  .c-demise .figure { height: 64%; }
+  .c-wein .portrait { left: 6%; width: 88vw; top: 34%; }
+  .c-ginger .sub, .c-mended .sub { display: none; }
+  .c-ginger .face { width: 96vw; }
+  .c-revision .sub { top: auto; bottom: 16vh; }
+  .c-fragment .obj { width: 76vw; top: 58%; }
+  .c-fragment h1 { top: 12%; }
+  .c-fragment .tr.a { top: calc(12% + clamp(54px, 7vw, 116px) * 2.1); }
+  .c-tender { grid-template-columns: .7fr 1.3fr; }
+  .c-tender .rep { grid-column: 2; }
+  .c-tender .foot { grid-column: 1 / 3; }
+  .c-mended .stone { width: 80vw; top: 62%; right: 10vw; }
+  .c-late .ht { width: 100%; opacity: .55; }
+  .c-late .panel { width: 100%; }
+}

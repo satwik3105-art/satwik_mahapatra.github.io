@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion studies · Satwik Mahapatra</title>
+<meta name="claude:search" content="A showcase page of motion effects for a biology student's portfolio and science blog: an animated peacock logo, words whose letters act out their meaning, a statue with a gold ribbon passing in front of and behind a giant serif title, a tree that assembles from floating shards, a Haeckel jellyfish plate drawn in stages from sketch to colour, an ethereal photobash collage, a cut-paper stop-motion board and a turning 3D cell.">
+<script>try{if(localStorage.getItem('theme')==='night')document.documentElement.classList.add('night')}catch(e){}</script>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/fx.css">
+<style>
+  .demo-head { padding-block: clamp(60px, 10vw, 140px) 40px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(20px, 4vw, 60px); align-items: center; }
+  .demo-head .logo { font-size: clamp(90px, 13vw, 190px); line-height: 1; }
+  .demo-head h1 { font: 400 clamp(44px, 6.4vw, 96px)/.98 var(--f-display); letter-spacing: -.01em; }
+  .demo-head p { font: 400 var(--body)/1.5 var(--f-serif); color: var(--ink-2); max-width: 46ch; margin-top: 18px; }
+  @media (max-width: 700px) { .demo-head { grid-template-columns: 1fr; } }
+  .marks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 6vw, 90px) clamp(20px, 4vw, 60px); padding-block: 60px 100px; border-top: 1px solid var(--rule); }
+  .marks > div { display: grid; justify-items: start; }
+  .marks .fx-wm { font-size: clamp(54px, 8.4vw, 132px); }
+  @media (max-width: 760px) { .marks { grid-template-columns: 1fr; } }
+  .lede { font: 400 var(--body)/1.55 var(--f-serif); max-width: 60ch; }
+  .label { font-family: var(--f-mono); font-size: 13px; letter-spacing: .04em; color: var(--muted); }
+  /* Fragment Tower layout: sky, serif title left, tiny tracked captions */
+  .tower { position: relative; overflow: hidden; background: url("img/fx/frag-sky.jpg") center / cover; color: #fff; min-height: 100dvh; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; padding: clamp(28px, 5vw, 80px); gap: 20px; }
+  .tower h2 { font: 400 clamp(54px, 7.4vw, 116px)/.9 var(--f-display); letter-spacing: -.01em; text-transform: uppercase; }
+  .tower .tiny { font: 500 12px/1.9 var(--f-mono); letter-spacing: .3em; text-transform: uppercase; margin-top: 22px; opacity: .92; }
+  .tower .foot { position: absolute; left: clamp(28px, 5vw, 80px); bottom: clamp(24px, 4vw, 56px); font: 500 11px/1.9 var(--f-mono); letter-spacing: .22em; text-transform: uppercase; opacity: .85; }
+  .tower .side { position: absolute; right: clamp(28px, 5vw, 80px); bottom: clamp(24px, 4vw, 56px); text-align: right; font: 500 11px/1.9 var(--f-mono); letter-spacing: .3em; text-transform: uppercase; opacity: .85; }
+  @media (max-width: 760px) { .tower { grid-template-columns: 1fr; align-content: start; padding-top: 90px; } .tower .side { display: none; } }
+  .drawsec { background: var(--paper); }
+  .drawsec .intro { padding-block: 100px 0; }
+  .bash-copy h2 { font: 400 clamp(46px, 6vw, 92px)/.95 var(--f-display); }
+  .bash-copy p { font: 400 clamp(19px, 1.2vw + 12px, 23px)/1.5 var(--f-serif); max-width: 48ch; margin-top: 18px; color: rgb(238 244 247 / .9); }
+  .board h2 { position: absolute; z-index: 3; left: 6%; bottom: 9%; font: 900 clamp(48px, 7vw, 110px)/.86 var(--f-sans); font-stretch: 75%; letter-spacing: -.01em; color: #1b1714; text-transform: uppercase; }
+  .living-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 5vw, 80px); padding-block: clamp(70px, 10vw, 140px); }
+  .living-wrap h2 { font: 400 clamp(44px, 5.6vw, 86px)/.98 var(--f-display); }
+  .living-wrap p { font: 400 var(--body)/1.55 var(--f-serif); color: var(--ink-2); margin-top: 18px; max-width: 44ch; }
+  .living-wrap .row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+  @media (max-width: 800px) { .living-wrap { grid-template-columns: 1fr; } }
+  .jc { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(20px, 4vw, 60px); align-items: end; padding-block: 90px; border-top: 1px solid var(--rule); }
+  .jc .lead { overflow: hidden; border-radius: 4px; } .jc .lead img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .jc h3 { font: 400 clamp(34px, 3.6vw, 56px)/1 var(--f-display); }
+  .jc p { font: 400 var(--body)/1.55 var(--f-serif); color: var(--ink-2); margin-top: 14px; }
+  @media (max-width: 760px) { .jc { grid-template-columns: 1fr; } }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); padding-bottom: 60px; }
+  .cards a { display: block; text-decoration: none; border-radius: 6px; overflow: hidden; background: var(--paper-2); }
+  .cards img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .cards .t { padding: 14px 16px 18px; font: 500 16px/1.3 var(--f-sans); }
+  @media (max-width: 760px) { .cards { grid-template-columns: 1fr 1fr; } }
+  .links { display: flex; flex-wrap: wrap; gap: 26px; font: 500 18px/1 var(--f-sans); padding-bottom: 40px; }
+  .credits { font: 400 12.5px/1.6 var(--f-mono); color: var(--muted); padding-block: 30px 0; max-width: 90ch; }
+</style>
+</head>
+<body data-page="home">
+<main id="main">
+
+  <section class="wrap demo-head">
+    <span class="logo" data-fx-logo="hover" data-size="1.4em"></span>
+    <div>
+      <h1>Motion <span data-doodle="underline">studies</span></h1>
+      <p>Every effect the site can use, built with real images. Hover the peacock to replay it. Each section names the <span data-doodle="circle">reference</span> it follows.</p>
+    </div>
+  </section>
+
+  <section class="wrap marks" aria-label="Topic wordmarks">
+    <div><span data-fx="wordmark" data-word="look" data-caption="Microscopy · the letters keep looking around"></span></div>
+    <div><span data-fx="wordmark" data-word="clone" data-caption="Cell biology · the O divides into two"></span></div>
+    <div><span data-fx="wordmark" data-word="root" data-caption="Plants · the second O sprouts and roots"></span></div>
+    <div><span data-fx="wordmark" data-word="neuron" data-caption="Neuroscience · a spike runs down the axon"></span></div>
+  </section>
+
+  <!-- text behind subject + satin ribbon (SPRING SEASON 231833, RIBBON FINALS 231049) -->
+  <section data-fx="stage" data-bg="img/fx/stage-green.jpg" data-subject="img/fx/subject-statue.webp"
+           data-back="img/fx/ribbon-gold-back.webp" data-front="img/fx/ribbon-gold-front.webp"
+           data-words="Won't|Divide" data-alt="Laocoön and His Sons, marble">
+    <p class="cap tl">Essay · Aging<br>6 min read</p>
+    <p class="cap tr">Senescence: the cell<br>that won't divide<br>and won't die either</p>
+    <p class="cap br">Photograph: Laocoön group,<br>Vatican Museums (CC0)</p>
+    <a class="go" href="post.html?id=post-20"><i>→</i>Read the essay</a>
+  </section>
+
+  <!-- chrome ribbon on lilac (MOVE FREELY 232130) -->
+  <section data-fx="stage" data-bg="img/fx/stage-lilac.jpg" data-subject="img/fx/subject-skeleton.webp"
+           data-back="img/fx/ribbon-chrome-back.webp" data-front="img/fx/ribbon-chrome-front.webp"
+           data-words="Bone|Marrow" data-alt="Skeleton from Vesalius, De humani corporis fabrica, 1543">
+    <p class="cap tl">Your blood,<br>remade<br>every day</p>
+    <p class="cap br">Vesalius, Fabrica, 1543<br>public domain</p>
+    <a class="go" href="post.html?id=post-5"><i>→</i>Stem cells and the reserve</a>
+  </section>
+
+  <!-- fragments (FRAGMENT TOWER 230647) -->
+  <section class="tower">
+    <div>
+      <h2>One<br>Tree</h2>
+      <p class="tiny">A network<br>of cells<br>in a new light</p>
+    </div>
+    <div data-fx="fragments" data-src="img/fx/frag-tree.webp" data-cols="12" style="width:min(640px,88vw)"></div>
+    <p class="foot">Systems biology — no. 22<br>A gene network isn't a list of genes</p>
+    <p class="side">Form<br>Signal<br>Memory</p>
+  </section>
+
+  <!-- drawing-process reveal with line boil (manga 230339 → 230438, Wandance) -->
+  <section class="drawsec">
+    <div class="wrap intro"><p class="label">Haeckel, Kunstformen der Natur, plate 8, 1904 · public domain</p>
+      <p class="lede" style="margin-top:10px">Scroll: the plate is drawn the way it was made, <span data-doodle="scribble">sketch, ink, tone, then colour</span>, and keeps a hand-drawn boil once finished.</p></div>
+    <div data-fx="draw" data-layers="img/fx/draw-1-sketch.jpg,img/fx/draw-2-ink.jpg,img/fx/draw-3-tone.jpg,img/fx/draw-4-colour.jpg"
+         data-labels="Sketch,Ink,Tone,Colour" data-ar="0.7" data-boil data-alt="Discomedusae, Ernst Haeckel, 1904"></div>
+  </section>
+
+  <!-- photobash (yE2x2cW1Ljk) -->
+  <section data-fx="bash" data-layers="img/fx/bash-nebula.jpg:.2, img/fx/bash-frost.jpg:.5, img/fx/bash-web.jpg:.8, img/fx/bash-roots.jpg:1.1">
+    <div class="copy bash-copy">
+      <h2>On noticing</h2>
+      <p>Frost on a winter tree, dew on a web, the roots under a path: the same branching, at every scale. An essay about learning to look before learning to measure.</p>
+    </div>
+  </section>
+
+  <!-- cut-paper stop motion (Adobe toolkit intro) -->
+  <section data-fx="paper" class="board" style="min-height:min(92dvh,760px)">
+    <img class="piece" src="img/fx/paper-frog.webp" alt="" style="left:6%;top:8%;width:22%;--r:-7deg">
+    <img class="piece" src="img/fx/paper-chestnut.webp" alt="" style="left:36%;top:4%;width:17%;--r:9deg">
+    <img class="piece" src="img/fx/paper-magnolia.webp" alt="" style="right:8%;top:10%;width:23%;--r:5deg">
+    <img class="piece" src="img/fx/paper-pinecone.webp" alt="" style="right:30%;bottom:10%;width:13%;--r:-12deg">
+    <span class="tag piece" style="left:30%;top:52%;--r:-3deg">Field notes.</span>
+    <span class="tag piece" style="left:52%;top:44%;--r:4deg">Specimens.</span>
+    <h2>Things I<br>picked up</h2>
+  </section>
+
+  <!-- living hero (q1QQN08ZK6I) -->
+  <section class="wrap living-wrap">
+    <div>
+      <h2>The cell, <span data-doodle="circle">turning</span></h2>
+      <p>A Blender model of a eukaryotic cell: a glassy membrane, the nucleus, mitochondria and vesicles. It breathes, follows your cursor and turns as you scroll.</p>
+      <div class="row"><a class="fx-btn" data-magnet href="writing.html">Read the notes <span class="arr">→</span></a><a class="fx-link" href="projects.html" style="align-self:center">See the projects</a></div>
+    </div>
+    <div data-fx="living" data-frames="img/fx/cell/c_{i}.webp" data-count="36" data-alt="A model cell with nucleus, mitochondria and vesicles, rendered in Blender" style="width:min(560px,86vw);justify-self:center"></div>
+  </section>
+
+  <!-- J-cut, speed ramp, micro-interactions -->
+  <section class="wrap jc" data-fx="jcut">
+    <div class="lead" data-ramp><img src="img/campus/sankey-24.jpg" alt="Sankey Tank at dusk"></div>
+    <div class="follow"><h3>Image first, words a beat later</h3><p>Like a J-cut in film, the picture arrives before the text, so your eye is already in the place when the sentence starts. Scroll fast and the image stretches a little, then settles.</p></div>
+  </section>
+  <section class="wrap">
+    <div class="cards">
+      <a class="fx-card" href="outing.html?id=sankey-tank" data-cursor="Open"><div class="fx-zoom"><img src="img/campus/sankey-08.jpg" alt="Sankey Tank, evening"></div><div class="t">Sankey Tank</div></a>
+      <a class="fx-card" href="post.html?id=post-10" data-cursor="Read"><div class="fx-zoom"><img src="img/writing/e_purkinje.webp" alt="Purkinje cells by Cajal" style="background:var(--paper);object-fit:contain"></div><div class="t">How a synapse learns</div></a>
+      <a class="fx-card" href="post.html?id=post-22" data-cursor="Read"><div class="fx-zoom"><img src="img/fx/frag-sky.jpg" alt=""></div><div class="t">A gene network isn't a list of genes</div></a>
+    </div>
+    <div class="links"><a href="writing.html" data-roll>Writing</a><a href="projects.html" data-roll>Projects</a><a href="campus.html" data-roll>Campus</a><a class="fx-link" href="cv.html">Curriculum vitae</a></div>
+    <p class="credits">Images: Laocoön group photograph, Rijksmuseum (CC0); Vesalius, De humani corporis fabrica (1543), public domain; lone oak, Wikimedia Commons Featured picture; Ernst Haeckel, Kunstformen der Natur (1904), public domain; frost tree, dew web, roots, Orion Nebula, frog, horse chestnut, magnolia, pine cone: Wikimedia Commons (see image_credits.tsv). Ribbons and the cell: rendered in Blender for this site.</p>
+  </section>
+</main>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/site.js"></script>
+<script src="js/fx/index.js" defer></script>
+</body>
+</html>

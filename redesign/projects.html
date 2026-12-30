@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Satwik Mahapatra</title>
+<meta name="claude:search" content="The projects page of a biology student's portfolio: a quiet mint-grey sheet with a dark fern panel, floating lab instruments and specimen cut-outs, and holographic project cards that tilt and shine under the pointer. Each card opens a project write-up.">
+<script>try{if(localStorage.getItem('theme')==='night')document.documentElement.classList.add('night')}catch(e){}</script>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/fx.css">
+<link rel="stylesheet" href="css/projects.css">
+</head>
+<body data-page="projects">
+<main id="main">
+  <section class="sheet">
+    <div class="fern"><span>Lady fern, photographed by W.carter</span></div>
+    <div class="col">
+      <h1>Things I've built, tried and taken notes on</h1>
+      <p class="lede">Mostly first-year explorations across oncology, stem cell biology and lab skills. Click any card to open its full page.</p>
+      <div class="icon-grid" id="icons"></div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <img class="s1" src="img/portfolio/p4-pipette.webp" alt="">
+      <img class="s2" src="img/portfolio/p3-microscope.webp" alt="">
+    </div>
+    <div class="col">
+      <p class="side-title">Small questions, done properly</p>
+      <p class="lede" style="align-self:end;text-align:right">Each one started with something I could not explain in a sentence, and ended with notes I could hand to someone else.</p>
+      <div class="icon-grid" style="grid-template-columns:1fr">
+        <div><svg class="ic" viewBox="0 0 26 26"><path d="M3 22h20M6 18v-5M11 18V8M16 18v-7M21 18V4"/></svg><span><b id="count">Projects</b><br>Updated as each one moves forward</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap">
+    <div class="cards-head"><h2>All projects</h2><div class="filters" id="filters" role="group" aria-label="Filter by topic"></div></div>
+    <div class="cards" id="cards"></div>
+    <p class="credits" id="credits"></p>
+  </section>
+</main>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/site.js"></script>
+<script src="js/fx/index.js"></script>
+<script src="js/projects.js"></script>
+</body>
+</html>

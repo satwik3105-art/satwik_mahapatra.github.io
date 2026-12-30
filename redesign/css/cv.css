@@ -1,0 +1,46 @@
+/* CV — Tales of the Open Sea (ref 195933): warm paper under window-light shadows, serif capitals,
+   outlined pill button, engraved ship riding line-drawn waves. The ship then sails down the timeline. */
+body[data-page="cv"] { background: oklch(91% 0.02 80); }
+html:has(body[data-page="cv"]) { background: oklch(91% 0.02 80); }
+html.night:has(body[data-page="cv"]), html.night body[data-page="cv"] { background: var(--paper); }
+
+.sea { position: relative; min-height: calc(100dvh - 68px); overflow: hidden; display: grid; align-items: center; }
+.sea::before { content: ""; position: absolute; inset: -20%; pointer-events: none; z-index: 1; mix-blend-mode: multiply; opacity: .5;
+  background: repeating-linear-gradient(118deg, transparent 0 9%, rgb(90 70 40 / .16) 9% 15%, transparent 15% 17%, rgb(90 70 40 / .1) 17% 19%, transparent 19% 32%);
+  filter: blur(18px); animation: drift 22s ease-in-out infinite alternate; }
+html.night .sea::before { opacity: .25; mix-blend-mode: screen; background: repeating-linear-gradient(118deg, transparent 0 9%, rgb(200 210 255 / .08) 9% 15%, transparent 15% 32%); }
+@keyframes drift { to { translate: 4% 2%; } }
+.sea .wrap { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 30px; padding-bottom: 18vh; }
+.sea h1 { font: 400 clamp(44px, 6.2vw, 96px)/.98 var(--f-display); letter-spacing: .01em; text-transform: uppercase; color: oklch(25% 0.03 60); }
+html.night .sea h1 { color: var(--ink); }
+.sea .lede { font: 400 var(--body)/1.5 var(--f-serif); color: var(--ink-2); max-width: 36ch; margin-top: 22px; }
+.pill-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+.pill { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 22px; border: 1.25px solid currentColor; border-radius: 999px; text-decoration: none;
+  font: 500 13px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; transition: background .25s, color .25s, scale .15s ease-out; }
+.pill:active { scale: .97; }
+.pill.solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+@media (hover: hover) { .pill:hover { background: var(--ink); color: var(--paper); } .pill.solid:hover { background: transparent; color: var(--ink); } }
+.ship { width: min(100%, 620px); justify-self: end; animation: bob 6s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes bob { 50% { translate: 0 -8px; rotate: -1.2deg; } }
+.waves { position: absolute; left: 0; right: 0; bottom: 0; height: 30vh; z-index: 2; color: oklch(28% 0.03 60); }
+html.night .waves { color: var(--ink-2); }
+.waves path { fill: none; stroke: currentColor; stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+@media (max-width: 760px) { .sea .wrap { grid-template-columns: 1fr; padding-top: 40px; } .ship { justify-self: center; width: 86%; } }
+
+/* timeline */
+.voyage { position: relative; padding-block: 90px 40px; }
+.voyage .grid { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 0 clamp(24px, 4vw, 60px); }
+.mast { position: relative; grid-row: 1 / span 99; }
+.mast::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1.25px dashed color-mix(in oklch, var(--ink) 40%, transparent); }
+.mast img { position: sticky; top: 42vh; width: 90px; margin-left: 0; }
+.leg { padding-block: 0 72px; display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 8px 36px; }
+.leg .yr { font: 400 clamp(42px, 4vw, 64px)/1 var(--f-display); color: var(--accent); }
+.leg h2 { font: 500 clamp(24px, 1.4vw + 14px, 32px)/1.15 var(--f-serif); }
+.leg .org { font: 13px/1.5 var(--f-mono); color: var(--muted); margin-top: 6px; }
+.leg p { font: 400 var(--body)/1.55 var(--f-serif); color: var(--ink-2); margin-top: 12px; max-width: 58ch; }
+.leg .kind { display: inline-block; margin-top: 10px; font: 12px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 640px) { .voyage .grid { grid-template-columns: 44px minmax(0, 1fr); } .mast img { width: 44px; } .leg { grid-template-columns: 1fr; } }
+.harbour { text-align: center; padding-block: 30px 0; }
+.harbour p { font: italic 400 var(--body)/1.5 var(--f-serif); color: var(--ink-2); margin-bottom: 20px; }
+.credit { font: 12px var(--f-mono); color: var(--muted); text-align: center; margin-top: 50px; }
+@media (prefers-reduced-motion: reduce) { .sea::before, .ship { animation: none; } }

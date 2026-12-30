@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus life · Satwik Mahapatra</title>
+<meta name="claude:search" content="The campus-life page of a biology student at IISc Bengaluru. Big bold words on lined paper with real photos framed between them, a boarding-pass ticket for each outing on crumpled paper, and a swipeable strip of photos that open full screen.">
+<script>try{if(localStorage.getItem('theme')==='night')document.documentElement.classList.add('night')}catch(e){}</script>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/fx.css">
+<link rel="stylesheet" href="css/campus.css">
+</head>
+<body data-page="campus">
+<main id="main">
+  <section class="lined"><div class="wrap">
+    <h1 class="words" aria-label="Campus isn't just labs. It's a lake at sunset, and the walk back.">
+      <span class="w">Campus</span><img class="print" style="--r:-3deg" src="img/campus/prints/print-01.jpg" alt="">
+      <span class="w">isn't</span><span class="w">just</span><img class="print" style="--r:2deg" src="img/campus/prints/print-18.jpg" alt=""><span class="w">labs.</span>
+      <span class="w">It's</span><span class="w">a</span><img class="print wide" style="--r:-1.5deg" src="img/campus/prints/print-34.jpg" alt=""><span class="w">lake</span>
+      <span class="w">at</span><span class="w">sunset,</span><img class="print" style="--r:3deg" src="img/campus/prints/print-07.jpg" alt=""><span class="w">and</span><span class="w">the</span>
+      <span class="w">walk</span><img class="print" style="--r:-2deg" src="img/campus/prints/print-45.jpg" alt=""><span class="w">back.</span>
+    </h1>
+    <div class="sub"><p>Life at IISc, one outing at a time. Each pass below is a place or a day worth remembering. Open it for the story and the full set of photos.</p><span class="mono">IISc, Bengaluru</span></div>
+  </div></section>
+  <section class="passes"><div class="wrap"><h2>Outings</h2><div id="passes"></div></div></section>
+  <section><div class="wrap strip-head"><h2>From the camera roll</h2><div class="snap-nav"><button class="prev" aria-label="Previous photos"><svg viewBox="0 0 20 20"><path d="M12 4 6 10l6 6"/></svg></button><button class="next" aria-label="Next photos"><svg viewBox="0 0 20 20"><path d="m8 4 6 6-6 6"/></svg></button></div></div>
+    <div class="snap" id="snap"></div>
+    <p class="wrap mono muted" style="margin-top:24px;font-size:12px">Photos by Satwik Mahapatra · lined paper: jludwyck, CC BY-SA 3.0 · crumpled paper: Pink Sherbet Photography, CC BY 2.0 · world map: Pentakon, FAL.</p></section>
+</main>
+<dialog class="lb" id="lb" aria-label="Photo viewer"><img alt=""><div class="bar"><span class="t"></span><span><button class="p" aria-label="Previous photo">←</button> <button class="n" aria-label="Next photo">→</button> <button class="x">Close</button></span></div></dialog>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/site.js"></script>
+<script src="js/fx/index.js"></script>
+<script src="js/campus.js"></script>
+</body>
+</html>

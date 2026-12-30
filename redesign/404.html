@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Satwik Mahapatra</title>
+<meta name="claude:search" content="The not-found page of a biology student's website: a ruined Roman aqueduct comes into focus behind a large 404, with a line about the broken path and a button back to the writing.">
+<script>try{if(localStorage.getItem('theme')==='night')document.documentElement.classList.add('night')}catch(e){}</script>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/fx.css">
+<style>
+.lost { position: relative; min-height: calc(100dvh - 68px); display: grid; place-items: center; overflow: hidden; color: #fff; text-align: center; isolation: isolate; }
+.lost .bg { position: absolute; inset: 0; z-index: -2; background: url("img/writing/aqueduct.jpg") center / cover; scale: 1.06; animation: focus 2.2s var(--ease-out) forwards; }
+.lost .bg.blur { background-image: url("img/writing/aqueduct_blur.jpg"); animation: unblur 1.6s .2s var(--ease-out) forwards; z-index: -1; }
+.lost::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 60% at 50% 48%, rgb(10 14 30 / .38), rgb(10 14 30 / .62)); }
+html.night .lost::after { background: radial-gradient(70% 60% at 50% 48%, rgb(8 10 24 / .55), rgb(8 10 24 / .8)); }
+@keyframes focus { to { scale: 1; } }
+@keyframes unblur { to { opacity: 0; } }
+.lost .copy { padding: 40px var(--gutter); opacity: 0; translate: 0 14px; scale: .97; animation: up 1s .5s var(--ease-out) forwards; }
+@keyframes up { to { opacity: 1; translate: 0 0; scale: 1; } }
+.lost h1 { font: 900 clamp(120px, 22vw, 300px)/.85 var(--f-sans); font-stretch: 112%; letter-spacing: -.03em; text-shadow: 0 6px 40px rgb(0 0 0 / .35); }
+.lost p { font-family: var(--f-mono); font-size: clamp(15px, .5vw + 13px, 18px); line-height: 1.6; max-width: 40ch; margin: 22px auto 0; text-shadow: 0 1px 10px rgb(0 0 0 / .5); }
+.lost a { display: inline-flex; align-items: center; height: 48px; padding: 0 22px; margin-top: 28px; border-radius: 999px; border: 1.5px solid rgb(255 255 255 / .85);
+  font-family: var(--f-mono); font-size: 14px; text-decoration: none; background: rgb(255 255 255 / .08); backdrop-filter: blur(6px); transition: scale .15s ease-out, background .2s; }
+.lost a:active { scale: .97; }
+@media (hover: hover) { .lost a:hover { background: rgb(255 255 255 / .2); } }
+.lost small { position: absolute; left: var(--gutter); bottom: 16px; font-family: var(--f-mono); font-size: 11.5px; opacity: .8; text-align: left; }
+@media (prefers-reduced-motion: reduce) { .lost .bg, .lost .bg.blur, .lost .copy { animation: none; } .lost .bg.blur { opacity: 0; } .lost .copy { opacity: 1; translate: 0 0; scale: 1; } }
+</style>
+</head>
+<body data-page="404" data-no-footer>
+<main class="lost">
+  <div class="bg"></div><div class="bg blur"></div>
+  <div class="copy">
+    <h1>404</h1>
+    <p>This link has crumbled like an old aqueduct. The way home still stands.</p>
+    <a href="writing.html">Back to the writing</a>
+  </div>
+  <small>Roman aqueduct at Fréjus, by Jean-Pierre Giovenco. CC BY-SA 4.0.</small>
+</main>
+<script src="js/site.js"></script>
+<script src="js/fx/index.js"></script>
+</body>
+</html>

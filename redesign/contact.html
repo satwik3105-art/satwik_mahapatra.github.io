@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Satwik Mahapatra</title>
+<meta name="claude:search" content="The contact page of a biology student's website: a clean, frosted message card on a soft, slowly shifting iridescent background. The card's outline draws itself as the form is filled in, fields tick when they are valid, and sending opens your mail app with the message ready.">
+<script>try{if(localStorage.getItem('theme')==='night')document.documentElement.classList.add('night')}catch(e){}</script>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/fx.css">
+<link rel="stylesheet" href="css/contact.css">
+</head>
+<body data-page="contact">
+<main id="main">
+  <section class="iri">
+    <div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <div>
+        <h1>Let's talk biology, or anything else</h1>
+        <p class="note" id="note">I'm always happy to talk about oncology, stem cell biology, or first-year IISc life. Feel free to reach out.</p>
+        <dl id="info"></dl>
+      </div>
+      <div class="card-f" data-to="satwik3105@gmail.com">
+        <svg class="outline" aria-hidden="true"><rect x=".5" y=".5" rx="22" ry="22"/></svg>
+        <form novalidate>
+          <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" enterkeyhint="next" required>
+            <svg class="ok" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><p class="err" role="alert"></p></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="next" required>
+            <svg class="ok" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><p class="err" role="alert"></p></div>
+          <div class="field"><label for="message">Message <span id="count">0 / 600</span></label><textarea id="message" name="message" maxlength="600" enterkeyhint="send" required></textarea>
+            <svg class="ok" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><p class="err" role="alert"></p></div>
+          <div class="send"><span class="meter" id="meter">0 of 3 done</span><button type="submit">Send message</button></div>
+        </form>
+        <div class="done" role="status">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 33l12 12 24-26"/></svg>
+          <h2>Your mail app should be open</h2>
+          <p>Your message is filled in there; press send in your mail app. If nothing opened, write to this address directly:</p>
+          <span class="addr"><span data-email-text>satwik3105@gmail.com</span><button type="button" id="copy">Copy</button></span>
+          <p><button type="button" class="pill" id="again" style="background:none;border:1.25px solid currentColor;border-radius:999px;min-height:44px;padding:0 18px;font:13px var(--f-mono)">Write another</button></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/site.js"></script>
+<script src="js/fx/index.js"></script>
+<script src="js/contact.js"></script>
+</body>
+</html>

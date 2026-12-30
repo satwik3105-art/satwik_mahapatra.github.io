@@ -1,0 +1,63 @@
+/* Contact — Guide H 5 / 5b: clean card on a soft iridescent field, progress that rewards early,
+   errors that wait until you are done, an outline that closes when the message is ready. */
+.iri { position: relative; min-height: calc(100dvh - 68px); overflow: hidden; display: grid; align-items: center; padding-block: clamp(40px, 8vh, 90px); isolation: isolate; }
+.iri .blobs { position: absolute; inset: -20%; z-index: -1; filter: blur(70px) saturate(1.1); opacity: .75; }
+.iri .blobs i { position: absolute; width: 46vmax; aspect-ratio: 1; border-radius: 50%; animation: float 26s ease-in-out infinite alternate; }
+.iri .blobs i:nth-child(1) { left: 2%; top: 4%; background: radial-gradient(circle, oklch(86% .09 330), transparent 65%); }
+.iri .blobs i:nth-child(2) { right: 0; top: 16%; background: radial-gradient(circle, oklch(88% .08 200), transparent 65%); animation-duration: 31s; animation-delay: -8s; }
+.iri .blobs i:nth-child(3) { left: 30%; bottom: -4%; background: radial-gradient(circle, oklch(90% .09 110), transparent 65%); animation-duration: 36s; animation-delay: -14s; }
+.iri .blobs i:nth-child(4) { right: 22%; bottom: 10%; background: radial-gradient(circle, oklch(85% .08 270), transparent 65%); animation-duration: 29s; animation-delay: -4s; }
+html.night .iri .blobs { opacity: .35; }
+@keyframes float { 33% { translate: 8% -6%; } 66% { translate: -6% 8%; } 100% { translate: 4% 4%; } }
+
+.iri .wrap { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 6vw, 90px); align-items: center; }
+@media (max-width: 880px) { .iri .wrap { grid-template-columns: 1fr; } }
+.iri h1 { font: 400 clamp(40px, 5vw, 76px)/1.02 var(--f-display); letter-spacing: -.005em; max-width: 13ch; }
+.iri .note { font: 400 var(--body)/1.5 var(--f-serif); color: var(--ink-2); max-width: 38ch; margin-top: 22px; }
+.iri dl { margin-top: 32px; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 22px; font: 15px/1.5 var(--f-sans); }
+.iri dt { font: 12.5px/1.9 var(--f-mono); color: var(--muted); }
+.iri dd a { text-decoration: none; border-bottom: 1px solid var(--rule); }
+@media (hover: hover) { .iri dd a:hover { border-color: currentColor; } }
+
+/* the card */
+.card-f { position: relative; border-radius: 22px; padding: clamp(24px, 3.4vw, 44px); background: color-mix(in oklch, var(--paper) 78%, transparent);
+  backdrop-filter: blur(14px); box-shadow: 0 0 0 1px rgb(0 0 0 / .06) inset, 0 40px 80px -50px rgb(40 30 60 / .5); }
+html.night .card-f { box-shadow: 0 0 0 1px rgb(255 255 255 / .08) inset, 0 40px 80px -50px rgb(0 0 0 / .8); }
+.card-f .outline { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.card-f .outline rect { fill: none; stroke: var(--accent); stroke-width: 1.6; transition: stroke-dashoffset .6s var(--ease-out), stroke .4s; }
+.card-f.ready .outline rect { stroke: oklch(58% .13 150); }
+html.night .card-f.ready .outline rect { stroke: oklch(80% .12 150); }
+.field { position: relative; display: grid; gap: 6px; margin-bottom: 22px; }
+.field label { font: 500 14px var(--f-sans); display: flex; justify-content: space-between; }
+.field label span { font: 12.5px var(--f-mono); color: var(--muted); }
+.field input, .field textarea { width: 100%; font: 400 17px/1.5 var(--f-sans); padding: 14px 44px 14px 16px; border-radius: 12px; border: 1px solid var(--rule); background: color-mix(in oklch, var(--paper) 90%, transparent);
+  transition: border-color .2s, box-shadow .2s; }
+.field textarea { min-height: 160px; resize: vertical; }
+.field input:focus, .field textarea:focus { outline: none; border-color: color-mix(in oklch, var(--ink) 45%, transparent); box-shadow: 0 0 0 4px color-mix(in oklch, var(--accent) 14%, transparent); }
+.field .ok { position: absolute; right: 14px; top: 44px; width: 20px; height: 20px; }
+.field .ok path { fill: none; stroke: oklch(55% .13 150); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset .4s var(--ease-out); }
+html.night .field .ok path { stroke: oklch(80% .12 150); }
+.field.valid .ok path { stroke-dashoffset: 0; }
+.field .err { font: 13.5px/1.4 var(--f-sans); color: oklch(52% .17 28); min-height: 0; overflow: hidden; max-height: 0; transition: max-height .3s var(--ease-out); }
+html.night .field .err { color: oklch(78% .13 28); }
+.field.bad .err { max-height: 3em; }
+.field.bad input, .field.bad textarea { border-color: oklch(60% .16 28); }
+.field.shake { animation: shake .36s; }
+@keyframes shake { 17% { translate: -10px } 33% { translate: 10px } 50% { translate: -6px } 67% { translate: 6px } 83% { translate: -3px } }
+.send { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.send button[type=submit] { min-height: 48px; padding: 0 26px; border-radius: 999px; border: 0; background: var(--ink); color: var(--paper); font: 500 16px var(--f-sans); display: inline-flex; gap: 10px; align-items: center;
+  transition: scale .15s ease-out, opacity .3s; }
+.send button:active { scale: .97; }
+.send .meter { font: 12.5px var(--f-mono); color: var(--muted); }
+.done { display: none; text-align: center; padding-block: 24px; }
+.card-f.sent form { display: none; }
+.card-f.sent .done { display: block; }
+.done svg { width: 64px; height: 64px; margin: 0 auto 18px; }
+.done path { fill: none; stroke: oklch(55% .13 150); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60; stroke-dashoffset: 60; }
+.card-f.sent .done path { animation: drawn .7s .15s var(--ease-out) forwards; }
+@keyframes drawn { to { stroke-dashoffset: 0; } }
+.done h2 { font: 400 clamp(28px, 2.4vw + 10px, 40px)/1.1 var(--f-display); }
+.done p { font: 400 var(--body)/1.5 var(--f-serif); color: var(--ink-2); margin: 12px auto 20px; max-width: 34ch; }
+.done .addr { display: inline-flex; gap: 10px; align-items: center; font: 15px var(--f-mono); padding: 10px 14px; border-radius: 12px; border: 1px solid var(--rule); }
+.done .addr button { min-height: 36px; border-radius: 999px; border: 1px solid var(--rule); background: transparent; padding: 0 12px; font: 13px var(--f-mono); }
+@media (prefers-reduced-motion: reduce) { .iri .blobs i { animation: none; } }
