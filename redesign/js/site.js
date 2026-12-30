@@ -27,7 +27,7 @@
 
   const header = document.createElement("header");
   header.className = "site-header";
-  header.innerHTML = `<div class="wrap"><a class="brand" href="index.html">${PEACOCK}<span>Satwik Mahapatra</span></a>
+  header.innerHTML = `<div class="wrap"><a class="brand" href="index.html"><span class="brand-logo" data-fx-logo="hover" data-size="34px">${PEACOCK}</span><span>Satwik Mahapatra</span></a>
     <nav class="nav"><div class="links">${LINKS.map(([h, t, k]) => `<a href="${h}"${k === page || (k === "writing" && page === "post") || (k === "projects" && page === "project") || (k === "campus" && page === "outing") ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</div>
     ${SWITCH}<button class="menu-btn" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="1.5"><path d="M3 7h16M3 15h16"/></svg></button></nav></div>`;
   if (!document.body.hasAttribute("data-no-header")) document.body.prepend(header);

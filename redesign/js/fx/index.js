@@ -11,6 +11,8 @@
   FX.reduce = reduce;
   // arriving through the smear transition: keep the painted cover up until transition.js slides it away
   try { const t = +sessionStorage.getItem("fx-smear"); if (!reduce && t && Date.now() - t < 4000) document.documentElement.classList.add("fx-pre"); } catch (e) {}
+  /* load the transition module at once (not at DOMContentLoaded) so the arrival reveal starts without a hold */
+  queueMicrotask(() => { try { if (document.documentElement.classList.contains("fx-pre")) need(MODULES.transition); } catch (e) {} });
   FX.clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   FX.ease = {
     outCubic: (t) => 1 - Math.pow(1 - t, 3),
@@ -108,5 +110,6 @@
       });
     }
   }
+  FX.scan = boot; // pages that render from data call FX.scan() afterwards
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

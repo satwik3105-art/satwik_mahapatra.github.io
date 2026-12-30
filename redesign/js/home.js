@@ -19,20 +19,19 @@
   if (!seen && !reduce && hasGsap) {
     intro.hidden = false;
     document.documentElement.style.overflow = "hidden";
-    const svg = intro.querySelector(".peacock");
-    const draws = svg.querySelectorAll(".draw");
-    draws.forEach((p) => { const l = p.getTotalLength(); p.style.strokeDasharray = l; p.style.strokeDashoffset = l; });
-    gsap.set(svg.querySelectorAll(".eyes g, .body, .head circle, .head path:not(.draw)"), { opacity: 0, scale: 0.97, transformOrigin: "50% 50%" });
+    // the intro builds the animated peacock mark (FX.logo, after the Spotify logo build), then it flies into the header
+    let svg = intro.querySelector(".peacock");
     const brand = document.querySelector(".site-header .brand svg");
     const tl = gsap.timeline({ defaults: { ease: "power2.out" }, onComplete: done });
-    tl.to(svg.querySelectorAll(".quills .draw:not(.barb)"), { strokeDashoffset: 0, duration: 0.9, stagger: 0.12 })
-      .to(svg.querySelectorAll(".barb"), { strokeDashoffset: 0, duration: 0.6 }, "-=0.45")
-      .to(svg.querySelectorAll(".eyes g"), { opacity: 1, scale: 1, duration: 0.5, stagger: 0.08, ease: "back.out(2)" }, "-=0.35")
-      .to(svg.querySelectorAll(".neck .draw"), { strokeDashoffset: 0, duration: 0.7 }, "-=0.4")
-      .to(svg.querySelectorAll(".body, .head circle, .head path:not(.draw)"), { opacity: 1, scale: 1, duration: 0.45, stagger: 0.06 }, "-=0.3")
-      .to(svg.querySelectorAll(".head .draw"), { strokeDashoffset: 0, duration: 0.3 }, "-=0.2")
-      .to(".intro-name", { opacity: 1, y: 0, duration: 0.6 }, "-=0.3")
-      .add(() => {}, "+=0.35");
+    if (window.FX && FX.logo) {
+      const holder = document.createElement("span"); holder.className = "peacock fxl"; holder.dataset.size = "min(46vh, 380px)";
+      svg.replaceWith(holder); FX.logo(holder, { play: false }).play(); svg = holder.firstElementChild;
+      tl.add(() => {}, 2.25).to(".intro-name", { opacity: 1, y: 0, duration: 0.6 }, "-=0.4").add(() => {}, "+=0.35");
+    } else {
+      const draws = svg.querySelectorAll(".draw");
+      draws.forEach((p) => { const l = p.getTotalLength(); p.style.strokeDasharray = l; p.style.strokeDashoffset = l; });
+      tl.to(draws, { strokeDashoffset: 0, duration: 1.4, stagger: 0.08 }).to(".intro-name", { opacity: 1, y: 0, duration: 0.6 }, "-=0.3").add(() => {}, "+=0.35");
+    }
     // fly into the header mark
     tl.add(() => {
       const a = svg.getBoundingClientRect(), b = brand.getBoundingClientRect();

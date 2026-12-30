@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/fx.css">
 <link rel="stylesheet" href="css/projects.css">
+<link rel="stylesheet" href="css/refs.css">
 </head>
 <body data-page="projects">
 <main id="main">
@@ -32,10 +33,51 @@
       </div>
     </div>
   </section>
+  <!-- Asker x KODA slider (195913) -->
+  <section class="rf r-asker" aria-label="Projects, one object each">
+    <p class="big" aria-hidden="true">Microscopy</p>
+    <div class="slide" data-word="Microscopy"><img class="sub" src="img/portfolio/p3-microscope.webp" alt="A compound microscope, cut out" loading="lazy">
+      <p class="tag" style="left:62%;top:30%"><b>Sample prep notes</b>fix · embed · section · stain</p></div>
+    <div class="slide" data-word="Fate"><img class="sub" src="img/portfolio/p1-dandelion.webp" alt="A dandelion clock, cut out" loading="lazy">
+      <p class="tag" style="left:60%;top:40%"><b>Stem cell fate model</b>Waddington's landscape</p></div>
+    <div class="slide" data-word="Hallmarks"><img class="sub" src="img/refs/skeleton_ink.webp" alt="An anatomical skeleton, engraving" loading="lazy">
+      <p class="tag" style="left:60%;top:26%"><b>Hallmarks reading group</b>Hanahan &amp; Weinberg</p></div>
+    <div class="slide" data-word="Clusters"><img class="sub" src="img/portfolio/p2-cell.webp" alt="Stained tissue section, cut into a disc" loading="lazy">
+      <p class="tag" style="left:63%;top:34%"><b>Tumour–immune map</b>public single-cell data</p></div>
+    <div class="slide" data-word="Niches"><img class="sub" src="img/portfolio/p5-purkinje.webp" alt="Purkinje neurons drawn by Cajal" loading="lazy">
+      <p class="tag" style="left:62%;top:30%"><b>Neural stem cell map</b>adult neurogenesis</p></div>
+    <p class="num"><b>01</b><small>/05</small></p>
+    <p class="meta">Satwik Mahapatra<br>Projects, 2025–26</p>
+    <div class="ctl"><button class="prev" aria-label="Previous project">←</button><button class="next" aria-label="Next project">→</button></div>
+  </section>
   <section class="wrap">
     <div class="cards-head"><h2>All projects</h2><div class="filters" id="filters" role="group" aria-label="Filter by topic"></div></div>
     <div class="cards" id="cards"></div>
     <p class="credits" id="credits"></p>
+  </section>
+  <!-- microscope collage (190853) -->
+  <section class="rf r-scope" aria-labelledby="scope-h">
+    <div class="txt" data-rv><h2 id="scope-h">The microscopy club, in pieces</h2><p>Most Saturdays: fixing, embedding, sectioning, staining, and then the long quiet of finding the focal plane.</p></div>
+    <figure class="dia"><img src="img/refs/micro1.jpg" alt="Microscope objectives, close up" loading="lazy"></figure>
+    <figure class="hex"><img src="img/refs/micro2.jpg" alt="A student microscope on a bench" loading="lazy"></figure>
+    <figure class="dia"><img src="img/refs/micro3.jpg" alt="Microscope stage and slide" loading="lazy"></figure>
+    <figure class="hex"><img src="img/refs/micro4.jpg" alt="Microscope eyepieces" loading="lazy"></figure>
+    <figure class="dia"><img src="img/writing/f_diatoms.jpg" alt="Diatoms under the microscope" loading="lazy"></figure>
+    <figure class="hex"><img src="img/writing/f_pollen_sem.jpg" alt="Pollen grains, scanning electron micrograph" loading="lazy"></figure>
+    <figure class="dia"><img src="img/writing/f_cell2.jpg" alt="Stained cells" loading="lazy"></figure>
+  </section>
+  <!-- Nibbo / Cluley product card (195810) -->
+  <section class="rf r-nibbo" aria-labelledby="nib-h">
+    <h2 id="nib-h">Strawberry<span>DNA</span></h2>
+    <img class="fruit" src="img/refs/strawberry.webp" alt="A strawberry, cut out of a photograph" loading="lazy">
+    <button class="like" data-like="150" aria-label="Like this"><span>150</span> ♡</button>
+    <p>The first extraction everyone does: mash a strawberry with dish soap and salt, filter, layer cold ethanol on top, and the white threads that rise are its DNA. Strawberries are octoploid, eight copies of each chromosome, so there is a lot of it.</p>
+    <div class="buy"><a href="projects.html#grid">Lab notes</a><a href="project.html?id=proj-3">Read the prep notes</a></div>
+  </section>
+  <!-- Squeeze the sun / Hear the whole mix (232140) -->
+  <section class="rf r-squeeze" aria-label="Two habits">
+    <div class="sq a"><h2 data-rv>See<br>the small</h2><img src="img/portfolio/p3-microscope.webp" alt="A microscope under a beam of light" loading="lazy"><a href="project.html?id=proj-3">Read the prep notes</a></div>
+    <div class="sq b"><h2 data-rv>Read the<br>whole story</h2><img src="img/portfolio/p5-purkinje.webp" alt="Purkinje neurons, drawn by Cajal" loading="lazy"><a href="project.html?id=proj-5">Open the literature map</a></div>
   </section>
 </main>
 <script src="js/vendor/gsap.min.js"></script>
@@ -43,6 +85,8 @@
 <script src="js/vendor/lenis.min.js"></script>
 <script src="js/site.js"></script>
 <script src="js/fx/index.js"></script>
+<script src="js/fx/logo.js"></script>
 <script src="js/projects.js"></script>
+<script src="js/refs.js"></script>
 </body>
 </html>

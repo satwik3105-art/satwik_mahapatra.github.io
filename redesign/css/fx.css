@@ -67,14 +67,15 @@
 .fx-doodle .f path { stroke-dasharray: var(--len, 600); stroke-dashoffset: var(--len, 600); }
 .fx-doodle.in .f path { stroke-dashoffset: 0; transition: stroke-dashoffset .9s var(--ease-io); }
 
-html.fx-pre::after { content: ""; position: fixed; inset: 0; z-index: 9998; background: url("../img/fx/smear.jpg") center / cover; }
+html.fx-pre::after { content: ""; position: fixed; inset: 0; z-index: 9998; background: url("../img/fx/smear.jpg") center / cover; animation: fx-pre-out .3s ease .35s forwards; } /* failsafe: the cover never holds longer than ~0.6 s */
+@keyframes fx-pre-out { to { opacity: 0; visibility: hidden; } }
 /* ---------- 4. page transition: painterly smear (235217 + photobash) with a cut on action ---------- */
 .fx-smear { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden; }
 .fx-smear .rot { position: absolute; left: 50%; top: 50%; width: 260vmax; height: 260vmax; translate: -50% -50%; rotate: -28deg; }
 .fx-smear .strip { position: absolute; left: 0; right: 0; background-image: var(--tex); background-size: 150vmax auto; transform: translateX(-102%); will-change: transform; }
 .fx-smear .strip.ghost { opacity: .5; mix-blend-mode: screen; }
 .fx-smear.cover .strip { animation: fx-strip-in var(--dur, .62s) cubic-bezier(.76, 0, .24, 1) forwards; animation-delay: var(--delay, 0ms); }
-.fx-smear.reveal .strip { transform: translateX(0); animation: fx-strip-out var(--dur, .72s) cubic-bezier(.76, 0, .24, 1) forwards; animation-delay: var(--delay, 0ms); }
+.fx-smear.reveal .strip { transform: translateX(0); animation: fx-strip-out var(--dur, .72s) cubic-bezier(.33, .0, .15, 1) forwards; animation-delay: var(--delay, 0ms); }
 @keyframes fx-strip-in { from { transform: translateX(-102%); } to { transform: translateX(0); } }
 @keyframes fx-strip-out { from { transform: translateX(0); } to { transform: translateX(104%); } }
 /* editor-style section entrances: image leads, text follows (J-cut); speed ramp on scroll */

@@ -78,7 +78,14 @@
   function matchArrive() {
     let m = null; try { m = JSON.parse(sessionStorage.getItem("fx-match")); sessionStorage.removeItem("fx-match"); } catch (e) {}
     if (!m || FX.reduce) return;
-    const t = document.querySelector(`[data-fx="matchcut"][data-match="${CSS.escape(m.id)}"]`); if (!t) return;
+    const sel = `[data-fx="matchcut"][data-match="${CSS.escape(m.id)}"]`;
+    const found = document.querySelector(sel);
+    if (!found) { // detail pages render from data after load: wait (max 2.5 s) for the target to appear
+      const mo = new MutationObserver(() => { const el = document.querySelector(sel); if (el) { mo.disconnect(); run(el); } });
+      mo.observe(document.body, { childList: true, subtree: true }); setTimeout(() => mo.disconnect(), 2500); return;
+    }
+    run(found);
+    function run(t) {
     const go = () => {
       const r = t.getBoundingClientRect(); if (!r.width) return;
       const ghost = document.createElement("img"); ghost.className = "fx-match"; ghost.src = m.src || t.currentSrc || t.src; ghost.alt = "";
@@ -89,6 +96,7 @@
       a.onfinish = () => { t.style.opacity = ""; ghost.remove(); };
     };
     if (t.complete) requestAnimationFrame(go); else t.addEventListener("load", go, { once: true });
+    }
   }
 
   /* ----- J-cut entrances ----- */

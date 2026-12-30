@@ -59,7 +59,7 @@
     const draw = (t) => {
       grid.innerHTML = ps.filter((p) => t === "All" || p.tags.includes(t)).map((p) => {
         const a = art(p);
-        return `<a class="card" data-reveal href="project.html?id=${encodeURIComponent(p.id)}">
+        return `<a class="card" data-reveal data-match="pr-${p.id}" href="project.html?id=${encodeURIComponent(p.id)}">
           <div class="art"><img src="${a.src}" alt="${esc(a.alt)}" loading="lazy" class="${a.ink ? "ink" : ""}${a.big ? " big" : ""}"></div>
           <div class="txt"><h3>${esc(fix(p.title))}</h3><p>${esc(fix(p.summary))}</p>
           <div class="meta"><span>${fmtDate(p.date)}</span><span>${p.tags.map(esc).join(" · ")}</span></div></div><span class="foil"></span></a>`;
@@ -89,7 +89,7 @@
         <div class="head"><h1>${esc(fix(p.title))}</h1><p class="sum">${esc(fix(p.summary))}</p>
           <div class="rows"><div>${ic("cal")}<span>${fmtDate(p.date)}</span></div>
           ${p.tags.map((t) => `<div>${ic(TAG_ICON[t])}<span>${esc(t)}</span></div>`).join("")}</div></div>
-        <div class="stage"><img src="${a.src}" alt="${esc(a.alt)}" class="${a.ink ? "ink" : ""}"></div>
+        <div class="stage"><img data-fx="matchcut" data-match="pr-${p.id}" src="${a.src}" alt="${esc(a.alt)}" class="${a.ink ? "ink" : ""}"></div>
       </section>
       <section class="wrap proj-body"><h2>What I did, and why it stuck with me</h2><div class="prose" data-reveal>${paras.join("")}</div></section>
       <nav class="pager" aria-label="More projects">

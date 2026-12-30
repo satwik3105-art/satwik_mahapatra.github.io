@@ -201,3 +201,4 @@ html.night .t-grid dd { color: rgb(40 34 110 / .9); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 .ht-in { display: inline-block; }
+.intro .peacock.fxl { width: auto; display: inline-flex; }

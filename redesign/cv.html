@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/fx.css">
 <link rel="stylesheet" href="css/cv.css">
+<link rel="stylesheet" href="css/refs.css">
 </head>
 <body data-page="cv">
 <main id="main">
@@ -24,6 +25,15 @@
     </div>
     <svg class="waves" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true"></svg>
   </section>
+  <!-- WRIGHT MODE (224351): dark studio, giant wide caps behind a subject, pink outlined box, tag, italic serif line, picture-in-picture -->
+  <section class="rf r-wright" aria-labelledby="wr-h">
+    <span class="tagp">The CV</span>
+    <h2 id="wr-h"><span class="box">Field</span><span>notes</span></h2>
+    <img class="subj" src="img/fx/subject-statue.webp" alt="Laocoön and His Sons, marble, cut out" loading="lazy">
+    <p class="it">without the jargon</p>
+    <p class="small">Coursework, labs and the odd prize, in order. The full record, with grades, is in the PDF.</p>
+    <figure class="pip"><img src="img/refs/me_sankey.jpg" alt="Satwik at Sankey Tank" loading="lazy"></figure>
+  </section>
   <section class="voyage">
     <div class="wrap grid">
       <div class="mast" aria-hidden="true"><img class="engraving" src="img/portfolio/ship.webp" alt=""></div>
@@ -32,6 +42,22 @@
     <div class="wrap harbour"><p>The full record, with courses and grades, is in the PDF.</p><a class="pill" data-pdf href="assets/Satwik_Mahapatra_CV.pdf" download>Download CV (PDF)</a></div>
     <p class="wrap credit">Engraving: HMS Beagle in the Straits of Magellan, Popular Science Monthly vol. 36, public domain.</p>
   </section>
+  <!-- Rider's Club badge (190009) + RODEO tee (190332) -->
+  <section class="rf r-riders" aria-label="Voyage badge and field shirt">
+    <div class="badge"><svg viewBox="0 0 400 400" aria-hidden="true"><defs><path id="ring" d="M200 200 m-160 0 a160 160 0 1 1 320 0 a160 160 0 1 1 -320 0"/></defs><text><textPath href="#ring">WE'RE HEADING OUT · INTO THE FIELD ·</textPath></text></svg>
+      <img src="img/refs/badge.webp" alt="HMS Beagle in a circular engraving" loading="lazy"><p class="club">Field Club</p></div>
+    <div class="tee"><div class="shirt"><i>the</i><b>VOYAGE</b><small>first sample 9 am · bench opens 8:30<br>sections · stains · notes</small>
+      <img class="horse" data-muy src="img/refs/muy_01.webp" alt="Muybridge's galloping horse, animated" loading="lazy"><span class="town">Bengaluru · India</span></div></div>
+  </section>
+  <!-- Heritage Grove ink footer band (200035) -->
+  <section class="rf r-grove" aria-label="Where to find me">
+    <div class="cols"><div><p class="brand2">Satwik Mahapatra</p><p>Biology undergraduate, IISc Bengaluru.<br>Writing about cells that change their minds.</p></div>
+      <div><h4>Writing</h4><a href="writing.html#notes">Reading notes</a><a href="writing.html#essays">Essays</a></div>
+      <div><h4>Work</h4><a href="projects.html">Projects</a><a href="cv.html">CV</a></div>
+      <div><h4>Elsewhere</h4><a href="https://github.com/satwik3105-art">GitHub</a><a href="https://www.linkedin.com/in/satwik-mahapatra-748424413/">LinkedIn</a><a href="mailto:satwik3105@gmail.com">Email</a></div></div>
+    <svg class="crane" viewBox="0 0 80 40" fill="currentColor" aria-hidden="true"><path d="M2 22 L30 18 L46 4 L44 18 L78 14 L50 24 L40 38 L36 24 Z"/></svg>
+    <img class="pano" src="img/refs/inkpano.webp" alt="An ink-wash landscape of pines and mountains" loading="lazy">
+  </section>
 </main>
 
 <script src="js/vendor/gsap.min.js"></script>
@@ -39,6 +65,8 @@
 <script src="js/vendor/lenis.min.js"></script>
 <script src="js/site.js"></script>
 <script src="js/fx/index.js"></script>
+<script src="js/fx/logo.js"></script>
 <script src="js/cv.js"></script>
+<script src="js/refs.js"></script>
 </body>
 </html>

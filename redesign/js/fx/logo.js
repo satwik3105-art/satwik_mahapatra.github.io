@@ -6,6 +6,7 @@
    <span data-fx-logo="hover"></span>   plays on pointer enter (and once on load)
    Size: font-size (the SVG is 1.4em tall). JS: FX.logo(el, {play:true}) returns { play() }. */
 (function () {
+  if (!window.FX || window.FX.logo) return; // may be included statically and by the loader
   const FX = window.FX;
   const C = { em: "oklch(52% 0.12 165)", emD: "oklch(40% 0.1 165)", navy: "oklch(42% 0.13 255)", teal: "oklch(62% 0.11 195)", gold: "oklch(80% 0.14 85)", ink: "currentColor" };
   function feather(rot, id) {

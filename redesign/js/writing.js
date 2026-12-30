@@ -14,7 +14,7 @@
   };
   function row(p) {
     const a = A.artFor(p)[0];
-    return `<li class="row" data-reveal><a href="post.html?id=${encodeURIComponent(p.id)}">
+    return `<li class="row" data-reveal><a href="post.html?id=${encodeURIComponent(p.id)}" data-match="p-${p.id}">
       <span class="date">${fmtDate(p.date)}<br>${readMins(p.body)} min</span>
       <div><h3>${hi(p.title)}</h3><p>${hi(p.summary || "")}</p><div class="tags">${p.tags.map(esc).join(" · ")}</div></div>
       <span class="thumb"><img class="${a.ink ? "ink" : a.photo ? "" : "plate"}" src="${a.src}" alt="" loading="lazy" decoding="async"></span></a></li>`;

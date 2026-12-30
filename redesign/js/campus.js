@@ -11,7 +11,7 @@
   // the boarding pass, built in HTML so every word stays real text (ref 185948)
   function pass(o, href) {
     const tag = href ? "a" : "div";
-    return `<${tag} class="pass"${href ? ` href="${href}"` : ""} aria-label="${esc(o.title)}, ${fmtDate(o.date)}">
+    return `<${tag} class="pass"${href ? ` href="${href}" data-match="o-${o.id}"` : ""} aria-label="${esc(o.title)}, ${fmtDate(o.date)}">
       <div class="main"><div class="bar">${PLANE}<span>Campus Field Pass</span></div><span class="code" aria-hidden="true"></span>
         <h3>${esc(o.title)}</h3>
         <div class="fields">
@@ -67,7 +67,7 @@
       <section class="outing-hero"><div class="wrap"><a class="back" href="campus.html">← All of campus life</a>${pass(o)}</div></section>
       <section class="wrap story"><p class="mono muted" style="margin-bottom:18px">${esc(o.summary)}</p><div class="prose">${body}</div></section>
       <section class="lapse" aria-label="The lake from sunset to streetlights">
-        <div class="pin">${frames.map((f, i) => `<img src="${f}" alt="" ${i ? 'loading="lazy"' : ""}>`).join("")}
+        <div class="pin">${frames.map((f, i) => `<img src="${f}" alt="" ${i ? 'loading="lazy"' : `data-fx="matchcut" data-match="o-${o.id}"`}>`).join("")}
           <div class="track"><i></i></div><div class="scrim"></div>
           <div class="cap"><h2>Sunset to streetlights</h2><p id="lapse-n">Keep scrolling to walk the loop. Frame 1 of ${SEQ}.</p></div></div>
       </section>
