@@ -3,7 +3,7 @@
   const { esc, fmt, slug, get, mins, param, typo, kind } = S;
   const app = document.getElementById("app");
   let posts, notes;
-  try { [posts, notes] = await Promise.all([get("posts"), get("notes").catch(() => ({}))]); }
+  var ph; try { [posts, notes, ph] = await Promise.all([get("posts"), get("notes").catch(() => ({})), S.photos()]); }
   catch (e) { app.innerHTML = `<p class="page">This page could not load its text.</p>`; return; }
   const sorted = [...posts].sort((a, b) => a.date.localeCompare(b.date));
   const i = sorted.findIndex((p) => p.id === (param("id") || sorted[sorted.length - 1].id));
@@ -18,8 +18,10 @@
   const navNames = (notes._nav || {})[post.id] || [];
   const withQuotes = (html) => { let out = html; for (const q of quotes) { const at = out.indexOf(typo(q.text).slice(0, 40)); if (at < 0) continue; const end = out.indexOf("</p>", at); out = out.slice(0, end + 4) + `<blockquote class="quote" data-rise><p>${typo(esc(q.text))}</p></blockquote>` + out.slice(end + 4); } return out; };
 
+  const f = S.photoFor(ph, post.id);
   app.innerHTML = `
   ${post.summary ? `<section class="stand" data-rise><p>${typo(esc(post.summary))}</p></section>` : ""}
+  ${f ? `<figure class="plate wide-plate" data-rise><img src="img/bw/${f.name}-plate.jpg" alt="${esc(f.caption)}" width="2000" height="857"><figcaption>${S.credit(f)}</figcaption></figure>` : ""}
   <main id="main" class="read">
     ${secs.length ? `<nav class="toc" aria-label="Contents"><p>Contents</p><ol>${secs.map((s, k) => `<li><a href="#${s.id}" data-sec="${s.id}">${esc(navNames[k] || s.t.split(":")[0])}</a></li>`).join("")}</ol><button class="linkbtn" type="button" data-print>Save as PDF</button></nav>` : ""}
     ${withQuotes(intro)}

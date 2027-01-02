@@ -80,6 +80,11 @@
     els.forEach((e) => io.observe(e));
   }
   function ready() { tick(); }
+  // black-and-white nature photographs: one per post or project, cropped for each slot
+  let photoData = null;
+  async function photos() { if (!photoData) photoData = await get("photos").catch(() => ({ assign: {}, photos: {} })); return photoData; }
+  function photoFor(d, id) { const n = d.assign[id]; return n ? { name: n, ...d.photos[n] } : null; }
+  const credit = (ph) => `${esc(ph.caption)}. Photo: ${esc(ph.author)}, ${esc(ph.license)}, <a href="${esc(ph.url)}">Wikimedia Commons</a>; converted to black and white and cropped.`;
 
-  window.S = { esc, fmt, slug, get, mins, param, typo, kind, reduce, footer, reveal, ready, tick, onTheme: (f) => themeHooks.push(f), get night() { return night; }, bar };
+  window.S = { photos, photoFor, credit, esc, fmt, slug, get, mins, param, typo, kind, reduce, footer, reveal, ready, tick, onTheme: (f) => themeHooks.push(f), get night() { return night; }, bar };
 })();

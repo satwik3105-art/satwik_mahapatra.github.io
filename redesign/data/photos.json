@@ -1,0 +1,209 @@
+{
+ "assign": {
+  "post-23": "anemone",
+  "post-22": "dew_web",
+  "post-21": "moss_boulder",
+  "post-20": "frost_tree",
+  "post-19": "banyan_roots",
+  "post-18": "sunflower_macro",
+  "post-17": "chestnut",
+  "post-16": "fern",
+  "post-7": "peacock",
+  "post-6": "canopy_up",
+  "post-15": "beech_leaves",
+  "post-5": "pinecone",
+  "post-14": "mushroom_black",
+  "post-4": "roots",
+  "post-13": "frozen_bubble",
+  "post-3": "magnolia_bud",
+  "post-12": "cloudforest",
+  "post-11": "lotus_dark",
+  "post-10": "dandelion_macro",
+  "post-2": "lone_tree",
+  "post-9": "amanita",
+  "post-1": "red_leaf_dark",
+  "post-8": "seedhead",
+  "proj-1": "dunes",
+  "proj-2": "glacier",
+  "proj-3": "diatoms",
+  "proj-4": "bamboo",
+  "proj-5": "solitary_tree",
+  "home": "mistlake"
+ },
+ "photos": {
+  "frost_tree": {
+   "caption": "A tree in winter fields, Dülmen, Germany",
+   "license": "CC BY-SA 4.0",
+   "author": "Dietmar Rabich",
+   "url": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Kirchspiel,_Dernekamp,_Baum_--_2021_--_9413.jpg"
+  },
+  "lone_tree": {
+   "caption": "Oak on a ridge, Sunol Regional Wilderness, California",
+   "license": "CC BY-SA 4.0",
+   "author": "Daniel Lu",
+   "url": "https://commons.wikimedia.org/wiki/File:Oak_tree_Sunol_Regional_Wilderness_California_2023_dllu.jpg"
+  },
+  "magnolia_bud": {
+   "caption": "Magnolia bud",
+   "license": "CC BY-SA 4.0",
+   "author": "Rhododendrites",
+   "url": "https://commons.wikimedia.org/wiki/File:Magnolia_x_veitchii_bud_at_BBG_(43315).jpg"
+  },
+  "chestnut": {
+   "caption": "Split husk of a horse chestnut",
+   "license": "CC BY-SA 4.0",
+   "author": "Dominicus Johannes Bergsma",
+   "url": "https://commons.wikimedia.org/wiki/File:Gebarsten_bolster_van_een_paardenkastanje_(Aesculus)_20-09-2020_(d.j.b.)_01.jpg"
+  },
+  "red_leaf_dark": {
+   "caption": "Maple leaf on birch bark",
+   "license": "CC BY-SA 2.5 ca",
+   "author": "The Cosmonaut",
+   "url": "https://commons.wikimedia.org/wiki/File:Red_maple_leaf_on_paper_birch.jpg"
+  },
+  "canopy_up": {
+   "caption": "Lime tree canopy from below, Christchurch",
+   "license": "CC BY-SA 4.0",
+   "author": "Michal Klajban",
+   "url": "https://commons.wikimedia.org/wiki/File:Common_lime_during_an_autumn_sunset,_Christchurch,_New_Zealand.jpg"
+  },
+  "banyan_roots": {
+   "caption": "Aerial roots of Ficus kurzii, Singapore Botanic Gardens",
+   "license": "CC BY-SA 4.0",
+   "author": "Basile Morin",
+   "url": "https://commons.wikimedia.org/wiki/File:Branches_of_a_Ficus_kurzii_reflecting_in_the_water_at_Singapore_Botanic_Gardens.jpg"
+  },
+  "seedhead": {
+   "caption": "Seed heads of blue vervain (Verbena hastata)",
+   "license": "CC BY-SA 4.0",
+   "author": "Dominicus Johannes Bergsma",
+   "url": "https://commons.wikimedia.org/wiki/File:Zaadzetting_van_Verbena_hastata,_17-08-2024._(d.j.b).jpg"
+  },
+  "peacock": {
+   "caption": "A peacock's display",
+   "license": "CC BY-SA 3.0",
+   "author": "Jebulon",
+   "url": "https://commons.wikimedia.org/wiki/File:Paonroue.JPG"
+  },
+  "moss_boulder": {
+   "caption": "Moss-covered boulder, Gullmarsskogen, Sweden",
+   "license": "CC0",
+   "author": "W.carter",
+   "url": "https://commons.wikimedia.org/wiki/File:Moss-covered_boulder_in_Gullmarsskogen_ravine.jpg"
+  },
+  "bamboo": {
+   "caption": "Bamboo forest, Arashiyama, Kyoto",
+   "license": "CC BY-SA 4.0",
+   "author": "Basile Morin",
+   "url": "https://commons.wikimedia.org/wiki/File:Bamboo_Forest,_Arashiyama,_Kyoto,_Japan.jpg"
+  },
+  "mushroom_black": {
+   "caption": "Parasol mushroom (Macrolepiota procera)",
+   "license": "Public domain",
+   "author": "George Chernilevsky",
+   "url": "https://commons.wikimedia.org/wiki/File:Macrolepiota_procera_2013_G1.jpg"
+  },
+  "dunes": {
+   "caption": "Dune in Sossusvlei, Namib Desert",
+   "license": "CC BY-SA 2.5",
+   "author": "Luca Galuzzi",
+   "url": "https://commons.wikimedia.org/wiki/File:Sossusvlei_Dune_Namib_Desert_Namibia_Luca_Galuzzi_2004.JPG"
+  },
+  "mistlake": {
+   "caption": "Misty morning on a lake, Norway",
+   "license": "CC BY 4.0",
+   "author": "th_norge",
+   "url": "https://commons.wikimedia.org/wiki/File:Silent_misty_morning_on_the_lake.jpg"
+  },
+  "glacier": {
+   "caption": "Tschierva Glacier, Switzerland",
+   "license": "CC BY-SA 2.5",
+   "author": "Daniel Schwen",
+   "url": "https://commons.wikimedia.org/wiki/File:Tschierva_glacier_rework.jpg"
+  },
+  "beech_leaves": {
+   "caption": "Copper beech leaves",
+   "license": "GFDL 1.2",
+   "author": "Derek Ramsey",
+   "url": "https://commons.wikimedia.org/wiki/File:Copper_Beech_Fagus_sylvatica_f._purpurea_Autumn_Leaves_Closeup_3008px.jpg"
+  },
+  "fern": {
+   "caption": "Lady fern, Sweden",
+   "license": "CC0",
+   "author": "W.carter",
+   "url": "https://commons.wikimedia.org/wiki/File:Lady_fern_at_Myrstigen_trail_1.jpg"
+  },
+  "frozen_bubble": {
+   "caption": "Frost crystals on a soap bubble",
+   "license": "CC BY-SA 4.0",
+   "author": "Daniela Rapavá",
+   "url": "https://commons.wikimedia.org/wiki/File:Frostedbubble2.jpg"
+  },
+  "sunflower_macro": {
+   "caption": "Sunflower florets, close up",
+   "license": "GFDL 1.2",
+   "author": "Muhammad Mahdi Karim",
+   "url": "https://commons.wikimedia.org/wiki/File:Sunflower_macro_wide.jpg"
+  },
+  "amanita": {
+   "caption": "Fly agaric (Amanita muscaria)",
+   "license": "CC BY-SA 3.0",
+   "author": "Tony Wills",
+   "url": "https://commons.wikimedia.org/wiki/File:Fly_Agaric_mushroom_04.jpg"
+  },
+  "anemone": {
+   "caption": "Clownfish in a sea anemone",
+   "license": "CC BY-SA 3.0",
+   "author": "Nick Hobgood",
+   "url": "https://commons.wikimedia.org/wiki/File:Amphiprion_ocellaris_(Clown_anemonefish)_in_Heteractis_magnifica_(Sea_anemone).jpg"
+  },
+  "diatoms": {
+   "caption": "Diatoms through the microscope",
+   "license": "Public domain",
+   "author": "Prof. Gordon T. Taylor, Stony Brook University",
+   "url": "https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg"
+  },
+  "dew_web": {
+   "caption": "Dew on a spider web",
+   "license": "CC BY-SA 3.0",
+   "author": "Luc Viatour",
+   "url": "https://commons.wikimedia.org/wiki/File:Spider_web_Luc_Viatour.jpg"
+  },
+  "cloudforest": {
+   "caption": "Cloud Forest conservatory, Gardens by the Bay, Singapore",
+   "license": "CC BY-SA 4.0",
+   "author": "Basile Morin",
+   "url": "https://commons.wikimedia.org/wiki/File:Cloud_Forest,_Gardens_by_the_Bay,_Singapore.jpg"
+  },
+  "pinecone": {
+   "caption": "Pine cone (Pinus virginiana)",
+   "license": "GFDL 1.2",
+   "author": "Derek Ramsey",
+   "url": "https://commons.wikimedia.org/wiki/File:Scrub_Pine_Pinus_virginiana_Cone_Closeup_2000px.jpg"
+  },
+  "solitary_tree": {
+   "caption": "A tree in a wildlife park, Dülmen",
+   "license": "CC BY-SA 4.0",
+   "author": "Dietmar Rabich",
+   "url": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Wildpark_--_2020_--_3427.jpg"
+  },
+  "roots": {
+   "caption": "Intertwined birch roots, Sweden",
+   "license": "CC BY 4.0",
+   "author": "W.carter",
+   "url": "https://commons.wikimedia.org/wiki/File:Intertwined_roots_of_two_birches_next_to_Myrstigen_hiking_trail_in_Brastad.jpg"
+  },
+  "lotus_dark": {
+   "caption": "Lotus flower",
+   "license": "CC0",
+   "author": "Hong Zhang",
+   "url": "https://commons.wikimedia.org/wiki/File:Lotus_flower_(978659).jpg"
+  },
+  "dandelion_macro": {
+   "caption": "Dandelion seed head (Taraxacum)",
+   "license": "CC BY-SA 2.5",
+   "author": "Richard Bartz",
+   "url": "https://commons.wikimedia.org/wiki/File:A_Taraxacum_Ruderalia_dandelion_clock.jpg"
+  }
+ }
+}
