@@ -21,7 +21,7 @@
   const f = S.photoFor(ph, post.id);
   app.innerHTML = `
   ${post.summary ? `<section class="stand" data-rise><p>${typo(esc(post.summary))}</p></section>` : ""}
-  ${f ? `<figure class="plate wide-plate" data-rise><img src="img/bw/${f.name}-plate.jpg" alt="${esc(f.caption)}" width="2000" height="857"><figcaption>${S.credit(f)}</figcaption></figure>` : ""}
+  ${f ? `<figure class="plate wide-plate" data-rise>${S.bwImg(f.name, "plate", f.caption, 'width="1600" height="686"')}<figcaption>${S.credit(f)}</figcaption></figure>` : ""}
   <main id="main" class="read">
     ${secs.length ? `<nav class="toc" aria-label="Contents"><p>Contents</p><ol>${secs.map((s, k) => `<li><a href="#${s.id}" data-sec="${s.id}">${esc(navNames[k] || s.t.split(":")[0])}</a></li>`).join("")}</ol><button class="linkbtn" type="button" data-print>Save as PDF</button></nav>` : ""}
     ${withQuotes(intro)}

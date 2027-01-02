@@ -84,7 +84,9 @@
   let photoData = null;
   async function photos() { if (!photoData) photoData = await get("photos").catch(() => ({ assign: {}, photos: {} })); return photoData; }
   function photoFor(d, id) { const n = d.assign[id]; return n ? { name: n, ...d.photos[n] } : null; }
+  // a photograph as two baked versions; CSS shows the one for the current theme
+  const bwImg = (name, slot, alt = "", attrs = "") => `<span class="bwp ${slot}"><img class="bw day" src="img/bwv/${name}-${slot}-day.webp" alt="${esc(alt)}" ${attrs}><img class="bw night" src="img/bwv/${name}-${slot}-night.webp" alt="" aria-hidden="true" ${attrs}></span>`;
   const credit = (ph) => `${esc(ph.caption)}. Photo: ${esc(ph.author)}, ${esc(ph.license)}, <a href="${esc(ph.url)}">Wikimedia Commons</a>; converted to black and white and cropped.`;
 
-  window.S = { photos, photoFor, credit, esc, fmt, slug, get, mins, param, typo, kind, reduce, footer, reveal, ready, tick, onTheme: (f) => themeHooks.push(f), get night() { return night; }, bar };
+  window.S = { photos, photoFor, credit, bwImg, esc, fmt, slug, get, mins, param, typo, kind, reduce, footer, reveal, ready, tick, onTheme: (f) => themeHooks.push(f), get night() { return night; }, bar };
 })();

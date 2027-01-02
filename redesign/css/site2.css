@@ -157,20 +157,27 @@ html.night .bar.on-dark { color: var(--dot); background: transparent; backdrop-f
 .intro .lead { font-size: clamp(22px, 2vw, 26px); line-height: 1.45; letter-spacing: -.015em; }
 .more { display: inline-block; margin-top: 18px; font-size: 15px; color: var(--quiet); }
 
-/* ---------- black-and-white photographs ---------- */
-.row:has(.thumb) { grid-template-columns: 7.5em minmax(0, 1fr) 128px; }
-.thumb { display: block; width: 128px; aspect-ratio: 1; overflow: hidden; border-radius: 4px; align-self: start; }
-.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease), filter .4s var(--ease); filter: contrast(1.02); }
-.row:hover .thumb img { transform: scale(1.05); }
-.plate { margin: 0 0 56px; }
-.plate img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 4px; background: var(--rule); }
-.plate figcaption, .band figcaption { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--faint); text-wrap: pretty; }
+/* ---------- black-and-white photographs, printed into the page ----------
+   Each photo comes as two baked versions with the fade already in the picture (img/bwv):
+   by day, dark backgrounds are cut away and pale photos print like ink (multiply);
+   by night, pale photos flip to light lines and dark ones glow on the page (screen).
+   The switch cross-fades from one to the other. No boxes, no hard edges. */
+.bwp { position: relative; display: block; }
+.bwp .bw { display: block; width: 100%; height: auto; transition: opacity .7s var(--ease), transform .9s var(--ease); }
+.bwp .night { position: absolute; inset: 0; opacity: 0; mix-blend-mode: screen; }
+.bwp .day { mix-blend-mode: multiply; }
+html.night .bwp .day { opacity: 0; } html.night .bwp .night { opacity: 1; }
+.row:has(.thumb) { grid-template-columns: 7.5em minmax(0, 1fr) 140px; }
+.thumb { display: block; width: 140px; align-self: start; margin-top: -8px; }
+.row:hover .thumb .bw { transform: scale(1.06); }
+.plate { margin: 0 0 48px; }
+.plate figcaption, .band figcaption { margin-top: 0; font-size: 13px; line-height: 1.5; color: var(--faint); text-wrap: pretty; text-align: center; }
 .plate figcaption a, .band figcaption a { color: inherit; }
-.wide-plate { max-width: calc(var(--col) + var(--side) * 2 + 176px); margin: 0 auto clamp(56px, 9vh, 96px); padding: 0 24px; }
+.wide-plate { max-width: calc(var(--col) + var(--side) * 2 + 176px); margin: 0 auto clamp(40px, 7vh, 80px); padding: 0 24px; }
 .band { margin: 0; }
-.band img { display: block; width: 100%; height: clamp(280px, 46vw, 640px); object-fit: cover; }
+.band .bwp { height: clamp(300px, 46vw, 680px); overflow: hidden; }
+.band .bw { height: 100%; object-fit: cover; }
 .band figcaption { padding: 0 clamp(20px, 3vw, 40px); }
-html.night .thumb img, html.night .plate img, html.night .band img { filter: brightness(.86) contrast(1.05); }
 
 /* ---------- photo grid (campus) ---------- */
 .gallery { columns: 3 280px; column-gap: 14px; }
@@ -221,7 +228,7 @@ html.night .thumb img, html.night .plate img, html.night .band img { filter: bri
 @media (max-width: 600px) {
   body { font-size: 18px; }
   .row { grid-template-columns: 1fr; gap: 4px; }
-  .row:has(.thumb) { grid-template-columns: minmax(0, 1fr) 76px; column-gap: 16px; } .row:has(.thumb) time { grid-column: 1 / -1; } .thumb { width: 76px; grid-row: 2; grid-column: 2; }
+  .row:has(.thumb) { grid-template-columns: minmax(0, 1fr) 92px; column-gap: 10px; } .row:has(.thumb) time { grid-column: 1 / -1; } .thumb { width: 92px; grid-row: 2; grid-column: 2; margin-top: -6px; }
   .row a.t { font-size: 19px; }
   .cv-row { grid-template-columns: 1fr; gap: 4px; }
 }

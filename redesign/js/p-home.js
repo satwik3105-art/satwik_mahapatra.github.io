@@ -9,7 +9,7 @@
   app.innerHTML = `<main id="main" class="page" style="padding-bottom:clamp(40px,7vh,72px)">
     <section class="intro" data-rise>${(site.bioParagraphs || []).map((b, k) => `<p class="${k ? "" : "lead"}">${typo(esc(b))}</p>`).join("")}</section>
   </main>
-  ${band ? `<figure class="band" data-rise><img src="img/bw/${band.name}-band.jpg" alt="${esc(band.caption)}" width="2400" height="900" loading="lazy"><figcaption>${S.credit(band)}</figcaption></figure>` : ""}
+  ${band ? `<figure class="band" data-rise>${S.bwImg(band.name, "band", band.caption, 'loading="lazy" width="2000" height="750"')}<figcaption>${S.credit(band)}</figcaption></figure>` : ""}
   <main class="page" style="padding-top:clamp(40px,7vh,72px)">
     <section class="group"><h2>Latest writing</h2><div><ol class="rows">${latest.map((p) => row(`post.html?id=${encodeURIComponent(p.id)}`, p)).join("")}</ol><a class="more" href="writing.html">All writing</a></div></section>
     <section class="group"><h2>Projects</h2><div><ol class="rows">${[...projects].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3).map((p) => row(`project.html?id=${encodeURIComponent(p.id)}`, p)).join("")}</ol><a class="more" href="projects.html">All projects</a></div></section>

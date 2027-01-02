@@ -2,8 +2,8 @@
   const { esc, fmt, get, typo, param, mins } = S;
   const app = document.getElementById("app");
   const projects = [...await get("projects")].sort((a, b) => b.date.localeCompare(a.date)), ph = await S.photos();
-  const thumb = (p) => { const f = S.photoFor(ph, p.id); return f ? `<a class="thumb" href="project.html?id=${encodeURIComponent(p.id)}" tabindex="-1" aria-hidden="true"><img src="img/bw/${f.name}-thumb-sm.jpg" srcset="img/bw/${f.name}-thumb-sm.jpg 360w, img/bw/${f.name}-thumb.jpg 720w" sizes="(max-width: 600px) 76px, 128px" alt="" loading="lazy" width="360" height="360"></a>` : ""; };
-  const plate = (id) => { const f = S.photoFor(ph, id); return f ? `<figure class="plate" data-rise><img src="img/bw/${f.name}-plate.jpg" alt="${esc(f.caption)}" width="2000" height="857" loading="lazy"><figcaption>${S.credit(f)}</figcaption></figure>` : ""; };
+  const thumb = (p) => { const f = S.photoFor(ph, p.id); return f ? `<a class="thumb" href="project.html?id=${encodeURIComponent(p.id)}" tabindex="-1" aria-hidden="true">${S.bwImg(f.name, "thumb-sm", "", 'loading="lazy" width="360" height="360"')}</a>` : ""; };
+  const plate = (id) => { const f = S.photoFor(ph, id); return f ? `<figure class="plate" data-rise>${S.bwImg(f.name, "plate", f.caption, 'loading="lazy" width="1600" height="686"')}<figcaption>${S.credit(f)}</figcaption></figure>` : ""; };
   if (document.body.dataset.page === "project") {
     const p = projects.find((x) => x.id === param("id")) || projects[0];
     document.title = `${p.title} · Satwik Mahapatra`;
