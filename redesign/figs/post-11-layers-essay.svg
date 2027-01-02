@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="t d">
+<title id="t">Four ways a self-reactive T cell is kept from causing harm</title>
+<desc id="d">Central deletion in the thymus, then three peripheral mechanisms: suppression by regulatory T cells, anergy when antigen arrives without co-stimulation, and ignorance when antigen is out of reach.</desc>
+<rect width="960" height="360" fill="#FFFFFF"/>
+<g>
+  <text x="40" y="40" font-size="14" font-weight="700" fill="#2F6A5A" letter-spacing=".08em">IN THE THYMUS</text>
+  <text x="270" y="40" font-size="14" font-weight="700" fill="#B5532F" letter-spacing=".08em">IN THE REST OF THE BODY</text>
+  <line x1="250" y1="28" x2="250" y2="330" stroke="#A9BFB3" stroke-dasharray="3 5"/>
+
+  <!-- 1 deletion -->
+  <g transform="translate(40 64)">
+    <rect width="190" height="250" rx="16" fill="#EEF1EC"/>
+    <circle cx="95" cy="70" r="34" fill="#CADBD1" stroke="#2F6A5A" stroke-width="2"/>
+    <path d="M70 45 120 95M120 45 70 95" stroke="#B5532F" stroke-width="5" stroke-linecap="round"/>
+    <text x="95" y="140" font-size="17" font-weight="700" fill="#141413" text-anchor="middle">Deletion</text>
+    <text x="95" y="166" font-size="13.5" fill="#141413" text-anchor="middle">Binds self too strongly</text>
+    <text x="95" y="186" font-size="13.5" fill="#141413" text-anchor="middle">and is removed before</text>
+    <text x="95" y="206" font-size="13.5" fill="#141413" text-anchor="middle">it ever circulates.</text>
+  </g>
+  <!-- 2 Tregs -->
+  <g transform="translate(270 64)">
+    <rect width="200" height="250" rx="16" fill="#F7F1E6"/>
+    <circle cx="70" cy="70" r="28" fill="#B5532F" fill-opacity=".85"/>
+    <text x="70" y="75" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Treg</text>
+    <circle cx="142" cy="70" r="26" fill="#CADBD1" stroke="#2F6A5A" stroke-width="2"/>
+    <path d="M100 62h16M100 78h16" stroke="#B5532F" stroke-width="3" stroke-linecap="round"/>
+    <text x="100" y="140" font-size="17" font-weight="700" fill="#141413" text-anchor="middle">Suppression</text>
+    <text x="100" y="166" font-size="13.5" fill="#141413" text-anchor="middle">Regulatory T cells hold</text>
+    <text x="100" y="186" font-size="13.5" fill="#141413" text-anchor="middle">neighbours back with IL-10,</text>
+    <text x="100" y="206" font-size="13.5" fill="#141413" text-anchor="middle">TGF-β and by competing</text>
+    <text x="100" y="226" font-size="13.5" fill="#141413" text-anchor="middle">for growth signals.</text>
+  </g>
+  <!-- 3 anergy -->
+  <g transform="translate(490 64)">
+    <rect width="200" height="250" rx="16" fill="#EEF1EC"/>
+    <circle cx="100" cy="70" r="30" fill="#CADBD1" stroke="#2F6A5A" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="48" y="36" font-size="12.5" fill="#2F6A5A">signal 1 ✓</text>
+    <text x="120" y="36" font-size="12.5" fill="#B5532F">signal 2 ✗</text>
+    <text x="100" y="140" font-size="17" font-weight="700" fill="#141413" text-anchor="middle">Anergy</text>
+    <text x="100" y="166" font-size="13.5" fill="#141413" text-anchor="middle">Sees its antigen without</text>
+    <text x="100" y="186" font-size="13.5" fill="#141413" text-anchor="middle">co-stimulation, survives,</text>
+    <text x="100" y="206" font-size="13.5" fill="#141413" text-anchor="middle">but stops responding.</text>
+  </g>
+  <!-- 4 ignorance -->
+  <g transform="translate(710 64)">
+    <rect width="210" height="250" rx="16" fill="#F7F1E6"/>
+    <rect x="120" y="36" width="12" height="70" rx="4" fill="#B5532F" fill-opacity=".8"/>
+    <circle cx="66" cy="70" r="26" fill="#CADBD1" stroke="#2F6A5A" stroke-width="2"/>
+    <circle cx="164" cy="60" r="7" fill="#141413"/><circle cx="172" cy="84" r="7" fill="#141413"/>
+    <text x="105" y="140" font-size="17" font-weight="700" fill="#141413" text-anchor="middle">Ignorance</text>
+    <text x="105" y="166" font-size="13.5" fill="#141413" text-anchor="middle">Antigen too scarce or</text>
+    <text x="105" y="186" font-size="13.5" fill="#141413" text-anchor="middle">behind a barrier; safe</text>
+    <text x="105" y="206" font-size="13.5" fill="#141413" text-anchor="middle">only until injury or</text>
+    <text x="105" y="226" font-size="13.5" fill="#141413" text-anchor="middle">infection breaches it.</text>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,79 @@
+{
+ "post-11": [
+  {
+   "in": 2,
+   "type": "figure",
+   "svg": "figs/post-11-selection-essay.svg",
+   "caption": "Two tests in the thymus. A developing T cell is kept only if its receptor binds the body's own MHC weakly: no binding fails the first test, strong binding to the self-proteins that AIRE puts on show in the medulla fails the second.",
+   "credit": "Diagram drawn for this note."
+  },
+  {
+   "in": 2,
+   "type": "quote",
+   "text": "The self-tolerant immune system you have as an adult is the product of a brutal selection process that discarded almost everything it made."
+  },
+  {
+   "in": 6,
+   "type": "table",
+   "caption": "The two arms of immunity decide 'self' by opposite strategies.",
+   "head": [
+    "",
+    "Adaptive (T and B cells)",
+    "Innate (macrophages, dendritic cells, neutrophils)"
+   ],
+   "rows": [
+    [
+     "Receptors",
+     "Randomly generated for each cell by V(D)J recombination; billions of shapes",
+     "A small fixed set encoded in the germline, the same in everyone"
+    ],
+    [
+     "How self is avoided",
+     "Self-reactive cells are filtered out during development",
+     "Receptors are tuned to structures healthy tissue rarely shows"
+    ],
+    [
+     "What triggers it",
+     "A specific antigen",
+     "PAMPs from pathogens; DAMPs released by damaged cells"
+    ]
+   ]
+  },
+  {
+   "in": 7,
+   "type": "figure",
+   "svg": "figs/post-11-layers-essay.svg",
+   "caption": "Four ways a self-reactive T cell is kept from causing harm: one in the thymus and three in the rest of the body.",
+   "credit": "Diagram drawn for this note."
+  },
+  {
+   "in": 2,
+   "type": "stat",
+   "value": "90%+",
+   "label": "of T cell precursors fail one of the two thymus tests, by most estimates.",
+   "anchor": "What strikes me about this system"
+  }
+ ],
+ "_nav": {
+  "post-11": [
+   "Scale of the problem",
+   "Central tolerance",
+   "Peripheral tolerance",
+   "Autoimmunity",
+   "The link to cancer",
+   "Innate recognition",
+   "Anergy and ignorance"
+  ]
+ },
+ "_words": {
+  "post-11": [
+   "Scale",
+   "Thymus",
+   "Periphery",
+   "Failure",
+   "Cancer",
+   "Innate",
+   "Anergy"
+  ]
+ }
+}

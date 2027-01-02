@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="t d">
+<title id="t">Two tests in the thymus</title>
+<desc id="d">A developing T cell is kept only if its receptor binds self-MHC weakly. No binding means death by neglect in the cortex; strong binding to self-proteins shown in the medulla means deletion; the narrow band in between leaves the thymus.</desc>
+<defs>
+  <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#EEF1EC"/><stop offset=".5" stop-color="#DCE6DF"/><stop offset="1" stop-color="#F2E2D8"/></linearGradient>
+  <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#141413"/></marker>
+</defs>
+<rect width="960" height="470" fill="#FFFFFF"/>
+<!-- organ strip -->
+<g>
+  <rect x="40" y="36" width="420" height="172" rx="18" fill="#EEF1EC" stroke="#A9BFB3"/>
+  <rect x="500" y="36" width="420" height="172" rx="18" fill="#F7F1E6" stroke="#B5532F" stroke-opacity=".6"/>
+  <text x="62" y="68" font-size="15" font-weight="700" fill="#141413">Cortex: test 1</text>
+  <text x="62" y="92" font-size="16" fill="#141413">Positive selection: does the receptor</text>
+  <text x="62" y="114" font-size="16" fill="#141413">bind the body's own MHC at all?</text>
+  <text x="522" y="68" font-size="15" font-weight="700" fill="#B5532F">Medulla: test 2</text>
+  <text x="522" y="92" font-size="16" fill="#141413">Negative selection: does it bind self-</text>
+  <text x="522" y="114" font-size="16" fill="#141413">proteins too strongly?</text>
+  <!-- cTEC with MHC -->
+  <g transform="translate(230 172)">
+    <ellipse rx="70" ry="22" fill="#CADBD1"/>
+    <path d="M-30 -18v-14h10v14M20 -18v-14h10v14" stroke="#2F6A5A" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <text x="0" y="6" font-size="13" text-anchor="middle" fill="#141413">thymic cell with MHC</text>
+  </g>
+  <!-- mTEC with AIRE-driven self proteins -->
+  <g transform="translate(710 172)">
+    <ellipse rx="92" ry="22" fill="#EDD9C8"/>
+    <circle cx="-52" cy="-26" r="7" fill="#B5532F"/><rect x="-24" y="-33" width="14" height="14" rx="3" fill="#2F6A5A"/><path d="M8 -20l8 -14 8 14z" fill="#B5532F"/><circle cx="46" cy="-26" r="7" fill="#141413"/>
+    <text x="0" y="6" font-size="13" text-anchor="middle" fill="#B5532F">AIRE makes it show tissue proteins</text>
+  </g>
+  <text x="710" y="230" font-size="12.5" text-anchor="middle" fill="#5E5D59">insulin, myelin, retinal proteins, and many more</text>
+
+  <!-- affinity axis -->
+  <rect x="40" y="262" width="880" height="84" rx="14" fill="url(#g)"/>
+  <rect x="330" y="262" width="300" height="84" fill="#A9BFB3" fill-opacity=".45"/>
+  <line x1="40" y1="372" x2="912" y2="372" stroke="#141413" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="40" y="398" font-size="14" fill="#5E5D59">none</text>
+  <text x="920" y="398" font-size="14" fill="#5E5D59" text-anchor="end">strong</text>
+  <text x="480" y="398" font-size="14" fill="#141413" text-anchor="middle" font-weight="600">How strongly the receptor binds self-peptide on self-MHC</text>
+
+  <text x="185" y="296" font-size="17" font-weight="700" fill="#141413" text-anchor="middle">Dies by neglect</text>
+  <text x="185" y="320" font-size="14" fill="#5E5D59" text-anchor="middle">fails test 1: cannot see MHC</text>
+  <text x="480" y="296" font-size="17" font-weight="700" fill="#141413" text-anchor="middle">Leaves the thymus</text>
+  <text x="480" y="320" font-size="14" fill="#141413" text-anchor="middle">weak to self, but not zero</text>
+  <text x="775" y="296" font-size="17" font-weight="700" fill="#B5532F" text-anchor="middle">Deleted by apoptosis</text>
+  <text x="775" y="320" font-size="14" fill="#5E5D59" text-anchor="middle">fails test 2: reacts to self</text>
+
+  <path d="M230 208 C230 232 185 240 185 258" stroke="#2F6A5A" stroke-width="1.6" fill="none" stroke-dasharray="4 4"/>
+  <path d="M710 238 C710 248 775 250 775 258" stroke="#B5532F" stroke-width="1.6" fill="none" stroke-dasharray="4 4"/>
+  <text x="480" y="440" font-size="14" fill="#5E5D59" text-anchor="middle">By most estimates well over 90% of precursors fail one test or the other.</text>
+</g>
+</svg>
