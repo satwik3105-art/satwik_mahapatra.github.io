@@ -113,7 +113,8 @@
   /* ---------- the stippled opening scene ---------- */
   const open = host.querySelector(".open"), cv = open.querySelector("canvas"), ctx = cv.getContext("2d");
   const cap = open.querySelector(".open-cap"), title = open.querySelector(".open-title"), veil = open.querySelector(".open-veil"), hint = open.querySelector(".open-hint");
-  let dots = [], W = 0, H = 0, dpr = 1, focus = { x: 0, y: 0 };
+  let dots = [], W = 0, H = 0, dpr = 1, focus = { x: 0, y: 0 }, scene = null;
+  const mouse = { x: -9999, y: -9999, px: 0, py: 0, on: false };
   function rng(seed) { return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
   function build() {
     dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight;
@@ -138,7 +139,7 @@
     }
     // the meeting: a T cell (left) touching a thymic epithelial cell that shows MHC (right)
     const cx = W * 0.5, cy = H * 0.74, T = Math.max(R0 * 1.15, Math.min(W * 0.11, 140));
-    focus = { x: cx, y: cy };
+    focus = { x: cx, y: cy }; scene = { tx: cx - T * 1.35, ty: cy, ex: cx + T * 1.55, ey: cy + T * 0.1, T };
     o.globalCompositeOperation = "destination-out"; o.beginPath(); o.ellipse(cx, cy, T * 3.4, T * 1.9, 0, 0, Math.PI * 2); o.fill(); o.globalCompositeOperation = "source-over";
     cell(cx - T * 1.35, cy, T, 0.2, 1);                       // T cell
     cell(cx + T * 1.55, cy + T * 0.1, T * 1.3, 0.14, 1);         // epithelial cell
@@ -157,28 +158,64 @@
     const rr = rng(5), step = 1;
     for (let y = 0; y < off.height; y += step) for (let x = 0; x < off.width; x += step) {
       const a = img[(y * off.width + x) * 4 + 3] / 255;
-      if (a > 0.02 && rr() < Math.min(1, a * 0.75)) dots.push({ x: (x + rr() * step) / S, y: (y + rr() * step) / S, s: 0.6 + rr() * 0.9, p: rr() * 6.28, z: rr() });
+      if (a > 0.02 && rr() < Math.min(1, a * 0.75)) {
+        const X = (x + rr() * step) / S, Y = (y + rr() * step) / S;
+        const g = Math.hypot((X - scene.tx) / 1.45, (Y - scene.ty) / 1.3) < scene.T ? "t" : Math.hypot((X - scene.ex) / 1.5, (Y - scene.ey) / 1.35) < scene.T ? "e" : "";
+        dots.push({ x: X, y: Y, s: 0.6 + rr() * 0.9, p: rr() * 6.28, z: rr(), g, ox: 0, oy: 0, vx: 0, vy: 0 });
+      }
     }
-    for (let k = 0; k < (W * H) / 2600; k++) dots.push({ x: rr() * W, y: rr() * H, s: 0.5 + rr() * 0.6, p: rr() * 6.28, z: rr(), dust: 1 });
+    for (let k = 0; k < (W * H) / 2600; k++) dots.push({ x: rr() * W, y: rr() * H, s: 0.5 + rr() * 0.6, p: rr() * 6.28, z: rr(), dust: 1, g: "", ox: 0, oy: 0, vx: 0, vy: 0 });
   }
   let prog = 0, raf = 0, visible = true;
   function draw(t = 0) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = "#0B0B0A"; ctx.fillRect(0, 0, W, H);
-    const zoom = 1 + prog * 0.55, fx = focus.x, fy = focus.y, tt = t / 1000;
+    const zoom = 1 + prog * 0.55, fx = focus.x, fy = focus.y, tt = t / 1000, still = reduce;
+    // the T cell edges towards the thymic cell, touches, and pulls back: the test, over and over
+    const ph = still ? 0.5 : (Math.sin(tt * 0.55) * 0.5 + 0.5) ** 2;
+    const tShift = scene ? (ph * 0.2 - 0.05) * scene.T : 0;
+    const contact = Math.max(0, (ph - 0.82) / 0.18);
+    const breath = still ? 1 : 1 + 0.018 * Math.sin(tt * 0.8);
+    // the whole scene leans a little towards the pointer
+    mouse.px += ((mouse.on ? (mouse.x - W / 2) / W : 0) - mouse.px) * 0.05;
+    mouse.py += ((mouse.on ? (mouse.y - H / 2) / H : 0) - mouse.py) * 0.05;
+    const R = Math.max(90, Math.min(W, H) * 0.14), R2 = R * R;
+    const cxp = scene ? (scene.tx + scene.T + scene.ex - scene.T * 1.3) / 2 : 0;
     ctx.fillStyle = "#F2F1EC";
     for (const d of dots) {
+      let hx = d.x, hy = d.y;
+      if (d.g === "t") hx += tShift;
+      else if (d.g === "e") { hx = scene.ex + (hx - scene.ex) * breath; hy = scene.ey + (hy - scene.ey) * breath; }
+      else if (!still) { hx += Math.sin(tt * 0.5 + d.y * 0.012) * 2.2 * (d.dust ? 2 : 1); hy += Math.cos(tt * 0.4 + d.x * 0.01) * 1.6; }
       const par = 1 + d.z * prog * 0.35;
-      const x = fx + (d.x - fx) * zoom * par + (reduce ? 0 : Math.sin(tt * 0.4 + d.p) * 0.8);
-      const y = fy - H * 0.3 * prog + (d.y - fy) * zoom * par + (reduce ? 0 : Math.cos(tt * 0.35 + d.p) * 0.8);
+      let x = fx + (hx - fx) * zoom * par - mouse.px * 24 * (0.4 + d.z);
+      let y = fy - H * 0.3 * prog + (hy - fy) * zoom * par - mouse.py * 18 * (0.4 + d.z);
+      // pointer: dots scatter away and spring back
+      let lit = 0;
+      if (!still) {
+        const mx = x + d.ox - mouse.x, my = y + d.oy - mouse.y, m2 = mx * mx + my * my;
+        if (m2 < R2 && mouse.on) { const m = Math.sqrt(m2) || 1, f = (1 - m / R) ** 2 * 3.5; d.vx += (mx / m) * f; d.vy += (my / m) * f; lit = 1 - m / R; }
+        d.vx += -d.ox * 0.08; d.vy += -d.oy * 0.08; d.vx *= 0.84; d.vy *= 0.84; d.ox += d.vx; d.oy += d.vy;
+        x += d.ox; y += d.oy;
+      }
       if (x < -4 || y < -4 || x > W + 4 || y > H + 4) continue;
-      ctx.globalAlpha = (d.dust ? 0.35 : 0.9) * (reduce ? 1 : 0.75 + 0.25 * Math.sin(tt * 1.3 + d.p * 3));
-      const s = d.s * (1 + prog * 0.5);
-      ctx.fillRect(x, y, s, s);
+      let al = (d.dust ? 0.35 : 0.9) * (still ? 1 : 0.75 + 0.25 * Math.sin(tt * 1.3 + d.p * 3));
+      if (contact && scene && Math.abs(d.x - cxp) < scene.T * 0.5 && Math.abs(d.y - scene.ty) < scene.T * 0.9) al = Math.min(1, al + contact * 0.6);
+      al = Math.min(1, al + lit * 0.5);
+      ctx.globalAlpha = al;
+      const sz = d.s * (1 + prog * 0.5) * (1 + lit * 0.9);
+      ctx.fillRect(x, y, sz, sz);
     }
     ctx.globalAlpha = 1;
     if (!reduce && visible) raf = requestAnimationFrame(draw);
   }
+  const stage = open.querySelector(".open-stage");
+  stage.addEventListener("pointermove", (e) => { const b = cv.getBoundingClientRect(); mouse.x = e.clientX - b.left; mouse.y = e.clientY - b.top; mouse.on = true; });
+  stage.addEventListener("pointerleave", () => { mouse.on = false; mouse.x = mouse.y = -9999; });
+  stage.addEventListener("pointerdown", (e) => { // a tap or click sends a ripple through the tissue
+    const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+    for (const d of dots) { const dx = d.x - x, dy = d.y - y, m = Math.hypot(dx, dy) || 1; if (m < 320) { const f = (1 - m / 320) * 14; d.vx += (dx / m) * f; d.vy += (dy / m) * f; } }
+  });
   function onScroll() {
     const r = open.getBoundingClientRect(), span = open.offsetHeight - innerHeight;
     prog = reduce ? 0 : Math.min(1, Math.max(0, -r.top / Math.max(1, span)));
