@@ -4,79 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact · Satwik Mahapatra</title>
-<meta name="claude:search" content="The contact page of a biology student's website: a clean, frosted message card on a soft, slowly shifting iridescent background. The card's outline draws itself as the form is filled in, fields tick when they are valid, and sending opens your mail app with the message ready.">
+<meta name="claude:search" content="How to reach Satwik.">
 <script>try{if(localStorage.getItem('theme')==='night')document.documentElement.classList.add('night')}catch(e){}</script>
 <link rel="icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/fx.css">
-<link rel="stylesheet" href="css/contact.css">
-<link rel="stylesheet" href="css/refs.css">
+<link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site2.css">
 </head>
 <body data-page="contact">
-<main id="main">
-  <!-- NARRATIVE / NEO (185754) -->
-  <section class="rf r-neo" aria-label="Say hello">
-    <div class="bub"><span class="cloud" aria-hidden="true"></span><h2>CURIOUS?</h2></div>
-    <div class="card"><svg class="arr" viewBox="0 0 60 70" fill="none" stroke="#111" stroke-width="4" aria-hidden="true"><path d="M30 2 C 6 20, 8 46, 30 64"/><path d="M18 56 l12 8 4 -14"/></svg>
-      <span class="pill">WRITE TO ME</span><p>Questions about a post, a paper you think I should read, or a lab that needs an extra pair of hands: <a href="mailto:satwik3105@gmail.com">satwik3105@gmail.com</a>.</p></div>
-  </section>
-  <section class="iri">
-    <div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="wrap">
-      <div>
-        <h1>Let's talk biology, or anything else</h1>
-        <p class="note" id="note">I'm always happy to talk about oncology, stem cell biology, or first-year IISc life. Feel free to reach out.</p>
-        <dl id="info"></dl>
-      </div>
-      <div class="card-f" data-to="satwik3105@gmail.com">
-        <svg class="outline" aria-hidden="true"><rect x=".5" y=".5" rx="22" ry="22"/></svg>
-        <form novalidate>
-          <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" enterkeyhint="next" required>
-            <svg class="ok" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><p class="err" role="alert"></p></div>
-          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="next" required>
-            <svg class="ok" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><p class="err" role="alert"></p></div>
-          <div class="field"><label for="message">Message <span id="count">0 / 600</span></label><textarea id="message" name="message" maxlength="600" enterkeyhint="send" required></textarea>
-            <svg class="ok" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><p class="err" role="alert"></p></div>
-          <div class="send"><span class="meter" id="meter">0 of 3 done</span><button type="submit">Send message</button></div>
-        </form>
-        <div class="done" role="status">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 33l12 12 24-26"/></svg>
-          <h2>Your mail app should be open</h2>
-          <p>Your message is filled in there; press send in your mail app. If nothing opened, write to this address directly:</p>
-          <span class="addr"><span data-email-text>satwik3105@gmail.com</span><button type="button" id="copy">Copy</button></span>
-          <p><button type="button" class="pill" id="again" style="background:none;border:1.25px solid currentColor;border-radius:999px;min-height:44px;padding:0 18px;font:13px var(--f-mono)">Write another</button></p>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- halftone collage (185406) -->
-  <section class="rf r-collage" aria-label="Late-night conversations">
-    <img class="sea" src="img/refs/h_sea.webp" alt="" aria-hidden="true">
-    <img class="keys" src="img/refs/h_keys.webp" alt="" aria-hidden="true">
-    <img class="eye" src="img/refs/h_eye.webp" alt="" aria-hidden="true">
-    <img class="p1" src="img/refs/h_pipette.webp" alt="" aria-hidden="true">
-    <img class="ph" src="img/refs/h_phone.webp" alt="" aria-hidden="true">
-    <img class="f1" src="img/refs/h_fish1.webp" alt="" aria-hidden="true"><img class="f2" src="img/refs/h_fish2.webp" alt="" aria-hidden="true">
-    <img class="splat" src="img/refs/h_splatter.webp" alt="" aria-hidden="true">
-    <div class="note"><p>Write to me about anything,<br>a paper, a stain that won't work,<br>about anything you want<br>until the morning.</p></div>
-  </section>
-  <!-- Fluid Asset Streams (200805) -->
-  <section class="rf r-fluid" aria-labelledby="fl-h">
-    <h2 id="fl-h">Slow mail, careful answers</h2>
-    <p>I read everything. The good questions turn into posts.</p>
-    <span class="chip">Replies within a week</span>
-    <div class="stat"><b>23</b><small>pieces of writing so far</small></div>
-    <a class="doc" href="writing.html">↗ Writing<br><small>All notes and essays</small></a>
-  </section>
-</main>
-
-<script src="js/vendor/gsap.min.js"></script>
-<script src="js/vendor/ScrollTrigger.min.js"></script>
-<script src="js/vendor/lenis.min.js"></script>
-<script src="js/site.js"></script>
-<script src="js/fx/index.js"></script>
-<script src="js/fx/logo.js"></script>
-<script src="js/contact.js"></script>
-<script src="js/refs.js"></script>
+<div id="app"></div>
+<script src="js/shell.js"></script>
+<script src="js/dots.js"></script>
+<script src="js/p-cv.js"></script>
 </body>
 </html>

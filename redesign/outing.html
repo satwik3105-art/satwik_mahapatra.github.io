@@ -3,35 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Outing · Satwik Mahapatra</title>
-<meta name="claude:search" content="A single campus outing from a biology student's blog: a boarding-pass ticket on crumpled paper, the story of the evening, a pinned photo that steps from sunset to streetlights as you scroll, and every photo in a swipeable strip.">
+<title>Campus · Satwik Mahapatra</title>
+<meta name="claude:search" content="One campus note with its photo opening.">
 <script>try{if(localStorage.getItem('theme')==='night')document.documentElement.classList.add('night')}catch(e){}</script>
 <link rel="icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/fx.css">
-<link rel="stylesheet" href="css/campus.css">
-<link rel="stylesheet" href="css/refs.css">
+<link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site2.css">
 </head>
 <body data-page="outing">
-<main id="main"></main>
-<!-- wandor (200408): "where next" prompt card over a band of illustrated landmarks -->
-<section class="rf r-wandor" aria-labelledby="wd-h">
-  <h2 id="wd-h" data-rv>Where should I walk next?</h2>
-  <p class="lede" data-rv style="--d:100ms">Tell me a place in Bengaluru with water, trees or old stone, and I'll go with a camera.</p>
-  <form class="prompt" action="contact.html" method="get" data-rv style="--d:200ms"><label class="visually-hidden" for="wd-q">Suggest a place</label>
-    <textarea id="wd-q" name="suggest" rows="3" placeholder="Lalbagh at 6 am, the glasshouse before the crowds, the rock in the middle of the lake…"></textarea>
-    <button type="submit">Suggest it</button></form>
-  <img class="land" src="img/refs/wandor_strip.jpg" alt="Thomas Daniell's views of the Taj Mahal and a ghat, tinted terracotta" loading="lazy">
-  <p class="credit">Thomas and William Daniell, Oriental Scenery, 1795–1808. Public domain.</p>
-</section>
-<dialog class="lb" id="lb" aria-label="Photo viewer"><img alt=""><div class="bar"><span class="t"></span><span><button class="p" aria-label="Previous photo">←</button> <button class="n" aria-label="Next photo">→</button> <button class="x">Close</button></span></div></dialog>
-<script src="js/vendor/gsap.min.js"></script>
-<script src="js/vendor/ScrollTrigger.min.js"></script>
-<script src="js/vendor/lenis.min.js"></script>
-<script src="js/site.js"></script>
-<script src="js/fx/index.js"></script>
-<script src="js/fx/logo.js"></script>
-<script src="js/campus.js"></script>
-<script src="js/refs.js"></script>
+<div id="app"></div>
+<script src="js/shell.js"></script>
+<script src="js/dots.js"></script>
+<script src="js/p-campus.js"></script>
 </body>
 </html>
