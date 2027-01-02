@@ -22,10 +22,18 @@
   const post = sorted[i];
   document.title = `${post.title} · Satwik Mahapatra`;
 
-  const parts = post.body.split(/<h2>/);
+  // typography: curly quotes, dashes that never start a line, no one-letter word left at a line end
+  const typo = (html) => html.replace(/>([^<]+)</g, (m, t) => ">" + t
+    .replace(/&mdash;/g, "\u2014").replace(/&ndash;/g, "\u2013").replace(/&#0?39;|&apos;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, "\u00A0")
+    .replace(/(^|[\s(\[—–-])'/g, "$1\u2018").replace(/'/g, "\u2019")
+    .replace(/(^|[\s(\[—–-])\"/g, "$1\u201C").replace(/\"/g, "\u201D")
+    .replace(/ — /g, "\u00A0\u2014 ").replace(/ – /g, "\u00A0\u2013 ")
+    .replace(/(^|\s)(a|I|an|to|of|in|on|by|or|is|as|at)\s/g, "$1$2\u00A0")
+    .replace(/(\d) (percent|%|bp|kb|Hz|mV|ms)/g, "$1\u00A0$2").replace(/\b([TB]) (cells?|cell receptors?)/g, "$1\u00A0$2") + "<");
+  const parts = typo(">" + post.body + "<").slice(1, -1).split(/<h2>/);
   const intro = parts.shift();
   const secs = parts.map((c, k) => { const [t, ...r] = c.split("</h2>"); return { n: k + 1, t, html: r.join("</h2>"), id: `${k + 1}-${slug(t)}` }; });
-  const extras = notes[post.id] || [];
+  const extras = (notes[post.id] || []).filter((x) => x.type === "quote");   // figures, tables and stat cards are parked for now
   const navNames = (notes._nav || {})[post.id] || [];
   const words = (notes._words || {})[post.id] || [];
   const nav = (s) => navNames[s.n - 1] || s.t.split(":")[0];

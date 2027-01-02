@@ -21,7 +21,7 @@
   --rule: #E2E0D7;
   --night: #0B0B0A;          /* Ascencia */
   --dot: #F2F1EC;
-  --col: 600px;
+  --col: 640px;
   --side: 220px;
   --font: "Inter", system-ui, sans-serif;
   --feat: "cv05" 1, "zero" 1, "calt" 1;
@@ -33,7 +33,7 @@ html.night { --paper: #121211; --cream: #1C1A15; --card: #1B1B19; --ink: #ECEAE2
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 19px/1.6 var(--font); font-feature-settings: var(--feat); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 19px/1.62 var(--font); letter-spacing: -.003em; word-spacing: .01em; font-feature-settings: var(--feat); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -109,7 +109,8 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em;
 .read > :not(.toc):not(.wide) { grid-column: 2; }
 .read > .wide { grid-column: 1 / -1; }
 .read > .field.wide { grid-column: 2 / -1; margin-left: -40px; margin-right: -24px; border-radius: 32px; }
-.read p { margin: 0 0 1.25em; }
+.read p { margin: 0 0 1.2em; text-wrap: pretty; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 8 4 4; hanging-punctuation: first; font-kerning: normal; }
+.read p + p { margin-top: 0; }
 
 /* chapter opener: huge faint word behind the heading (onsenSPA "Twilight") */
 .chap { overflow: clip; position: relative; margin: 56px 0 30px; padding-top: clamp(40px, 7vw, 110px); }
