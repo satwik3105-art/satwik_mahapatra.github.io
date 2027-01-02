@@ -75,7 +75,7 @@
     <div class="open-stage">
       <canvas aria-hidden="true"></canvas>
       <div class="open-title"><p class="open-kind">${kind}</p><h1>${esc(post.title)}</h1><p class="open-meta">Satwik Mahapatra · ${fmt(post.date)} · ${mins} min read</p></div>
-      <p class="open-cap">A developing T cell meets a thymic cell.<br>One of them is about to be tested.</p><div class="open-veil" aria-hidden="true"></div>
+      <div class="open-veil" aria-hidden="true"></div>
       <div class="open-hint" aria-hidden="true">Scroll<i></i></div>
     </div>
   </section>
@@ -112,99 +112,143 @@
 
   /* ---------- the stippled opening scene ---------- */
   const open = host.querySelector(".open"), cv = open.querySelector("canvas"), ctx = cv.getContext("2d");
-  const cap = open.querySelector(".open-cap"), title = open.querySelector(".open-title"), veil = open.querySelector(".open-veil"), hint = open.querySelector(".open-hint");
-  let dots = [], W = 0, H = 0, dpr = 1, focus = { x: 0, y: 0 }, scene = null;
+  const title = open.querySelector(".open-title"), veil = open.querySelector(".open-veil"), hint = open.querySelector(".open-hint");
+  /* ---------- live tumour microenvironment, drawn in dots (no labels) ----------
+     tumour cell mass · blood vessel with flowing red cells · T cells that leave the
+     vessel, crawl to the tumour, hold contact and move on · shape-shifting macrophages ·
+     collagen fibres around the mass. Every body is a cloud of points that moves. */
+  let W = 0, H = 0, dpr = 1, world = null, focus = { x: 0, y: 0 };
   const mouse = { x: -9999, y: -9999, px: 0, py: 0, on: false };
   function rng(seed) { return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+  const P = (x, y, s, a) => ({ x, y, s, a, ox: 0, oy: 0, vx: 0, vy: 0 });
+  // a cell as points: outline ring, faint cytoplasm, dense nucleus (polar coords so it can deform)
+  function cellPts(r, R, opt = {}) {
+    const pts = [], out = opt.outline ?? 1, nuc = opt.nucleus ?? 0.42, dens = opt.density ?? 1;
+    const nO = Math.round(R * 2.4 * dens), nF = Math.round(R * R * 0.045 * dens), nN = Math.round(R * R * 0.09 * dens);
+    for (let k = 0; k < nO; k++) { const t = r() * 6.283; pts.push({ t, q: 1 - r() * 0.08, s: 0.7 + r() * 0.8, a: 0.55 + r() * 0.4 * out }); }
+    for (let k = 0; k < nF; k++) { const t = r() * 6.283; pts.push({ t, q: Math.sqrt(r()) * 0.92, s: 0.5 + r() * 0.6, a: 0.18 + r() * 0.2 }); }
+    const nx = (r() - 0.5) * 0.2, ny = (r() - 0.5) * 0.2;
+    for (let k = 0; k < nN; k++) { const t = r() * 6.283, q = Math.sqrt(r()) * nuc; pts.push({ t, q, nx, ny, s: 0.6 + r() * 0.7, a: 0.5 + r() * 0.45 }); }
+    return pts.map((p) => ({ ...p, ox: 0, oy: 0, vx: 0, vy: 0 }));
+  }
+  function buildWorld() {
+    const r = rng(23), m = Math.min(W, H);
+    const tc = { x: W * (W < 700 ? 0.55 : 0.64), y: H * 0.68 }, Rt = m * (W < 700 ? 0.3 : 0.27);
+    focus = { x: tc.x, y: tc.y };
+    const tumour = [], n = W < 700 ? 16 : 24, rc = Rt * 0.24;
+    for (let i = 0; i < n; i++) {
+      const rad = Rt * 0.9 * Math.sqrt((i + 0.6) / n), ang = i * 2.39996 + 0.4;
+      tumour.push({ x: tc.x + Math.cos(ang) * rad, y: tc.y + Math.sin(ang) * rad * 0.82, R: rc * (0.8 + r() * 0.35), ph: r() * 6.28, h: [r() * 0.14, r() * 0.1, r() * 6.28, r() * 6.28], pts: cellPts(r, rc, { nucleus: 0.5, density: 1.1 }) });
+    }
+    // the vessel: a curve from bottom left up towards the top
+    const path = (u) => ({ x: -0.06 * W + u * 0.62 * W, y: 1.08 * H - u * 1.1 * H + Math.sin(u * 4.2) * m * 0.05 });
+    const walls = [];
+    for (let k = 0, N = Math.round(H * 2.2); k < N; k++) {
+      const u = r(), a = path(u), b = path(Math.min(1, u + 0.002)), dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, side = r() < 0.5 ? -1 : 1, w = m * 0.045;
+      walls.push({ u, side, w: w * (1 + (r() - 0.5) * 0.12), nx: -dy / L, ny: dx / L, s: 0.7 + r() * 0.8, a: 0.55 + r() * 0.4, ox: 0, oy: 0, vx: 0, vy: 0 });
+    }
+    const rbcs = [];
+    for (let k = 0; k < (W < 700 ? 18 : 30); k++) {
+      const pts = [];
+      for (let j = 0; j < 46; j++) { const t = r() * 6.283, q = j < 34 ? 0.85 + r() * 0.15 : r() * 0.3; pts.push({ t, q, s: 0.6 + r() * 0.6, a: j < 34 ? 0.7 : 0.18, ox: 0, oy: 0, vx: 0, vy: 0 }); }
+      rbcs.push({ u: r(), lane: (r() - 0.5) * 1.3, v: 0.03 + r() * 0.025, R: m * 0.012, tilt: r() * 6.28, pts });
+    }
+    const tcells = [];
+    for (let k = 0; k < (W < 700 ? 9 : 15); k++) {
+      const a = path(0.2 + r() * 0.6);
+      tcells.push({ x: a.x + (r() - 0.5) * 60, y: a.y + (r() - 0.5) * 60, vx: 0, vy: 0, R: m * 0.017 * (0.9 + r() * 0.3), hold: 0, cool: r() * 4, wob: r() * 6.28, pts: cellPts(r, m * 0.017, { nucleus: 0.72, density: 1.4 }) });
+    }
+    const macs = [];
+    for (let k = 0; k < (W < 700 ? 2 : 4); k++) {
+      const ang = r() * 6.28;
+      macs.push({ x: tc.x + Math.cos(ang) * Rt * 1.45, y: tc.y + Math.sin(ang) * Rt * 1.1, ang, sp: (r() < 0.5 ? -1 : 1) * (0.04 + r() * 0.03), R: m * 0.045, ph: r() * 6.28, pts: cellPts(r, m * 0.045, { nucleus: 0.38, density: 1.5 }) });
+    }
+    const fibres = [];
+    for (let k = 0; k < 14; k++) {
+      const base = Rt * (1.08 + r() * 0.5), a0 = r() * 6.28, span = 0.7 + r() * 1.1, pts = [];
+      for (let j = 0, N = Math.round(base * span * 0.9); j < N; j++) { const f = r(); pts.push({ f, d: (r() - 0.5) * 3, s: 0.5 + r() * 0.6, a: 0.3 + r() * 0.35, ox: 0, oy: 0, vx: 0, vy: 0 }); }
+      fibres.push({ base, a0, span, wav: 4 + r() * 6, ph: r() * 6.28, pts });
+    }
+    const dust = [];
+    for (let k = 0; k < (W * H) / 3200; k++) dust.push({ x: r() * W, y: r() * H, s: 0.5 + r() * 0.5, a: 0.18 + r() * 0.2, p: r() * 6.28, z: r(), ox: 0, oy: 0, vx: 0, vy: 0 });
+    world = { tc, Rt, tumour, path, walls, rbcs, tcells, macs, fibres, dust };
+  }
   function build() {
     dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr;
-    // draw the scene in grey levels, then turn brightness into dot density
-    const off = document.createElement("canvas"), S = 0.5;
-    off.width = Math.ceil(W * S); off.height = Math.ceil(H * S);
-    const o = off.getContext("2d"), r = rng(11);
-    o.scale(S, S); o.lineCap = "round";
-    const cell = (x, y, R, fill, line) => {
-      o.beginPath();
-      for (let a = 0; a <= 24; a++) { const t = (a / 24) * Math.PI * 2, rr = R * (1 + 0.08 * Math.sin(t * 3 + x)); o.lineTo(x + Math.cos(t) * rr, y + Math.sin(t) * rr * 0.86); }
-      o.closePath(); o.fillStyle = `rgba(255,255,255,${fill})`; o.fill(); o.strokeStyle = `rgba(255,255,255,${line})`; o.lineWidth = 7; o.stroke();
-      o.beginPath(); o.ellipse(x + R * 0.1, y - R * 0.05, R * 0.38, R * 0.3, 0.4, 0, Math.PI * 2); o.fillStyle = `rgba(255,255,255,${fill * 3.2})`; o.fill();
-    };
-    // tissue: a loose field of thymic cells, fainter towards the edges
-    const R0 = Math.max(54, Math.min(W, H) / 11);
-    for (let y = -R0; y < H + R0; y += R0 * 1.55) for (let x = -R0; x < W + R0; x += R0 * 1.75) {
-      const jx = x + (r() - 0.5) * R0 * 0.8 + ((y / (R0 * 1.55)) % 2) * R0 * 0.8, jy = y + (r() - 0.5) * R0 * 0.6;
-      const d = Math.hypot(jx - W / 2, jy - H * 0.55) / Math.hypot(W / 2, H / 2);
-      cell(jx, jy, R0 * (0.7 + r() * 0.25), 0.07 * (1 - d * 0.6), 0.5 * (1 - d * 0.75));
-    }
-    // the meeting: a T cell (left) touching a thymic epithelial cell that shows MHC (right)
-    const cx = W * 0.5, cy = H * 0.74, T = Math.max(R0 * 1.15, Math.min(W * 0.11, 140));
-    focus = { x: cx, y: cy }; scene = { tx: cx - T * 1.35, ty: cy, ex: cx + T * 1.55, ey: cy + T * 0.1, T };
-    o.globalCompositeOperation = "destination-out"; o.beginPath(); o.ellipse(cx, cy, T * 3.4, T * 1.9, 0, 0, Math.PI * 2); o.fill(); o.globalCompositeOperation = "source-over";
-    cell(cx - T * 1.35, cy, T, 0.2, 1);                       // T cell
-    cell(cx + T * 1.55, cy + T * 0.1, T * 1.3, 0.14, 1);         // epithelial cell
-    o.strokeStyle = "rgba(255,255,255,1)"; o.lineWidth = 8;
-    for (let k = -2; k <= 2; k++) {                                // receptors on the T cell
-      const a = k * 0.32, bx = cx - T * 1.35 + Math.cos(a) * T, by = cy + Math.sin(a) * T * 0.86;
-      const ex = bx + Math.cos(a) * T * 0.28, ey = by + Math.sin(a) * T * 0.28;
-      o.beginPath(); o.moveTo(bx, by); o.lineTo(ex, ey); o.moveTo(ex, ey); o.lineTo(ex + Math.cos(a - 0.6) * T * 0.14, ey + Math.sin(a - 0.6) * T * 0.14); o.moveTo(ex, ey); o.lineTo(ex + Math.cos(a + 0.6) * T * 0.14, ey + Math.sin(a + 0.6) * T * 0.14); o.stroke();
-    }
-    for (let k = -2; k <= 2; k++) {                                // MHC cups on the epithelial cell
-      const a = Math.PI + k * 0.3, bx = cx + T * 1.55 + Math.cos(a) * T * 1.3, by = cy + T * 0.1 + Math.sin(a) * T * 1.12;
-      o.beginPath(); o.arc(bx - T * 0.08, by, T * 0.09, -Math.PI / 2, Math.PI / 2, true); o.stroke();
-    }
-    const img = o.getImageData(0, 0, off.width, off.height).data;
-    dots = [];
-    const rr = rng(5), step = 1;
-    for (let y = 0; y < off.height; y += step) for (let x = 0; x < off.width; x += step) {
-      const a = img[(y * off.width + x) * 4 + 3] / 255;
-      if (a > 0.02 && rr() < Math.min(1, a * 0.75)) {
-        const X = (x + rr() * step) / S, Y = (y + rr() * step) / S;
-        const g = Math.hypot((X - scene.tx) / 1.45, (Y - scene.ty) / 1.3) < scene.T ? "t" : Math.hypot((X - scene.ex) / 1.5, (Y - scene.ey) / 1.35) < scene.T ? "e" : "";
-        dots.push({ x: X, y: Y, s: 0.6 + rr() * 0.9, p: rr() * 6.28, z: rr(), g, ox: 0, oy: 0, vx: 0, vy: 0 });
-      }
-    }
-    for (let k = 0; k < (W * H) / 2600; k++) dots.push({ x: rr() * W, y: rr() * H, s: 0.5 + rr() * 0.6, p: rr() * 6.28, z: rr(), dust: 1, g: "", ox: 0, oy: 0, vx: 0, vy: 0 });
+    buildWorld();
   }
-  let prog = 0, raf = 0, visible = true;
+  let prog = 0, raf = 0, visible = true, lastT = 0;
   function draw(t = 0) {
+    const dt = Math.min(0.05, lastT ? (t - lastT) / 1000 : 0.016); lastT = t;
+    const tt = t / 1000, still = reduce, w = world;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = "#0B0B0A"; ctx.fillRect(0, 0, W, H);
-    const zoom = 1 + prog * 0.55, fx = focus.x, fy = focus.y, tt = t / 1000, still = reduce;
-    // the T cell edges towards the thymic cell, touches, and pulls back: the test, over and over
-    const ph = still ? 0.5 : (Math.sin(tt * 0.55) * 0.5 + 0.5) ** 2;
-    const tShift = scene ? (ph * 0.2 - 0.05) * scene.T : 0;
-    const contact = Math.max(0, (ph - 0.82) / 0.18);
-    const breath = still ? 1 : 1 + 0.018 * Math.sin(tt * 0.8);
-    // the whole scene leans a little towards the pointer
+    ctx.fillStyle = "#F2F1EC";
+    const zoom = 1 + prog * 0.7, fx = focus.x, fy = focus.y;
     mouse.px += ((mouse.on ? (mouse.x - W / 2) / W : 0) - mouse.px) * 0.05;
     mouse.py += ((mouse.on ? (mouse.y - H / 2) / H : 0) - mouse.py) * 0.05;
-    const R = Math.max(90, Math.min(W, H) * 0.14), R2 = R * R;
-    const cxp = scene ? (scene.tx + scene.T + scene.ex - scene.T * 1.3) / 2 : 0;
-    ctx.fillStyle = "#F2F1EC";
-    for (const d of dots) {
-      let hx = d.x, hy = d.y;
-      if (d.g === "t") hx += tShift;
-      else if (d.g === "e") { hx = scene.ex + (hx - scene.ex) * breath; hy = scene.ey + (hy - scene.ey) * breath; }
-      else if (!still) { hx += Math.sin(tt * 0.5 + d.y * 0.012) * 2.2 * (d.dust ? 2 : 1); hy += Math.cos(tt * 0.4 + d.x * 0.01) * 1.6; }
-      const par = 1 + d.z * prog * 0.35;
-      let x = fx + (hx - fx) * zoom * par - mouse.px * 24 * (0.4 + d.z);
-      let y = fy - H * 0.3 * prog + (hy - fy) * zoom * par - mouse.py * 18 * (0.4 + d.z);
-      // pointer: dots scatter away and spring back
+    const RR = Math.max(90, Math.min(W, H) * 0.14), RR2 = RR * RR;
+    // one place where a point becomes a pixel: camera, lean, pointer push, twinkle
+    const plot = (p, x, y, z, glow = 0) => {
+      let X = fx + (x - fx) * zoom * (1 + z * prog * 0.3) - mouse.px * 22 * (0.4 + z);
+      let Y = fy - H * 0.25 * prog + (y - fy) * zoom * (1 + z * prog * 0.3) - mouse.py * 16 * (0.4 + z);
       let lit = 0;
       if (!still) {
-        const mx = x + d.ox - mouse.x, my = y + d.oy - mouse.y, m2 = mx * mx + my * my;
-        if (m2 < R2 && mouse.on) { const m = Math.sqrt(m2) || 1, f = (1 - m / R) ** 2 * 3.5; d.vx += (mx / m) * f; d.vy += (my / m) * f; lit = 1 - m / R; }
-        d.vx += -d.ox * 0.08; d.vy += -d.oy * 0.08; d.vx *= 0.84; d.vy *= 0.84; d.ox += d.vx; d.oy += d.vy;
-        x += d.ox; y += d.oy;
+        if (mouse.on) { const mx = X + p.ox - mouse.x, my = Y + p.oy - mouse.y, m2 = mx * mx + my * my; if (m2 < RR2) { const mm = Math.sqrt(m2) || 1, f = (1 - mm / RR) ** 2 * 3.5; p.vx += (mx / mm) * f; p.vy += (my / mm) * f; lit = 1 - mm / RR; } }
+        if (p.ox || p.oy || p.vx || p.vy) { p.vx += -p.ox * 0.08; p.vy += -p.oy * 0.08; p.vx *= 0.84; p.vy *= 0.84; p.ox += p.vx; p.oy += p.vy; if (Math.abs(p.ox) + Math.abs(p.oy) + Math.abs(p.vx) < 0.02) p.ox = p.oy = p.vx = p.vy = 0; }
+        X += p.ox; Y += p.oy;
       }
-      if (x < -4 || y < -4 || x > W + 4 || y > H + 4) continue;
-      let al = (d.dust ? 0.35 : 0.9) * (still ? 1 : 0.75 + 0.25 * Math.sin(tt * 1.3 + d.p * 3));
-      if (contact && scene && Math.abs(d.x - cxp) < scene.T * 0.5 && Math.abs(d.y - scene.ty) < scene.T * 0.9) al = Math.min(1, al + contact * 0.6);
-      al = Math.min(1, al + lit * 0.5);
-      ctx.globalAlpha = al;
-      const sz = d.s * (1 + prog * 0.5) * (1 + lit * 0.9);
-      ctx.fillRect(x, y, sz, sz);
+      if (X < -3 || Y < -3 || X > W + 3 || Y > H + 3) return;
+      ctx.globalAlpha = Math.min(1, p.a + glow + lit * 0.5);
+      const s = p.s * (1 + prog * 0.5) * (1 + lit * 0.9);
+      ctx.fillRect(X, Y, s, s);
+    };
+    const cellAt = (c, cx, cy, R, shape) => { for (const p of c.pts) { const rad = R * p.q * (p.q > 0.95 || p.nx === undefined ? shape(p.t) : 1); const x = cx + Math.cos(p.t) * rad + (p.nx !== undefined ? p.nx * R : 0), y = cy + Math.sin(p.t) * rad + (p.ny !== undefined ? p.ny * R : 0); plot(p, x, y, 0.5, c.glow || 0); } };
+
+    for (const d of w.dust) plot(d, d.x + (still ? 0 : Math.sin(tt * 0.3 + d.p) * 6), d.y + (still ? 0 : Math.cos(tt * 0.25 + d.p) * 4), d.z);
+    // collagen around the mass
+    for (const f of w.fibres) for (const p of f.pts) {
+      const a = f.a0 + f.span * p.f, rad = f.base + Math.sin(p.f * f.wav * 6.28 + f.ph + (still ? 0 : tt * 0.4)) * 6 + p.d;
+      plot(p, w.tc.x + Math.cos(a) * rad, w.tc.y + Math.sin(a) * rad * 0.82, 0.3);
+    }
+    // vessel walls and red cells flowing through
+    for (const p of w.walls) { const a = w.path(p.u); plot(p, a.x + p.nx * p.w * p.side, a.y + p.ny * p.w * p.side, 0.2); }
+    for (const b of w.rbcs) {
+      if (!still) { b.u += b.v * dt; if (b.u > 1.02) b.u -= 1.04; b.tilt += dt * 0.8; }
+      const a = w.path(b.u), c = w.path(Math.min(1, b.u + 0.002)), L = Math.hypot(c.x - a.x, c.y - a.y) || 1, nx = -(c.y - a.y) / L, ny = (c.x - a.x) / L, off = b.lane * Math.min(W, H) * 0.026;
+      const cx = a.x + nx * off, cy = a.y + ny * off, sq = 0.55 + 0.45 * Math.abs(Math.cos(b.tilt));
+      for (const p of b.pts) plot(p, cx + Math.cos(p.t) * b.R * p.q, cy + Math.sin(p.t) * b.R * p.q * sq, 0.2);
+    }
+    // tumour cells: packed, breathing, each its own irregular shape
+    for (const c of w.tumour) {
+      const br = still ? 1 : 1 + 0.03 * Math.sin(tt * 0.7 + c.ph);
+      cellAt(c, c.x, c.y, c.R * br, (th) => 1 + c.h[0] * Math.sin(3 * th + c.h[2]) + c.h[1] * Math.sin(5 * th + c.h[3] + (still ? 0 : tt * 0.3)));
+    }
+    // macrophages: orbit the mass slowly, lobes reaching out and pulling back
+    for (const mc of w.macs) {
+      if (!still) { mc.ang += mc.sp * dt; }
+      const x = w.tc.x + Math.cos(mc.ang) * w.Rt * 1.5, y = w.tc.y + Math.sin(mc.ang) * w.Rt * 1.2, ph = mc.ph + (still ? 0 : tt * 0.9);
+      cellAt(mc, x, y, mc.R, (th) => 1 + 0.26 * Math.sin(3 * th + ph) + 0.12 * Math.sin(5 * th - ph * 1.3));
+    }
+    // T cells: crawl from the vessel to the tumour edge, hold contact, move on
+    for (const c of w.tcells) {
+      if (!still) {
+        const dx = w.tc.x - c.x, dy = w.tc.y - c.y, d = Math.hypot(dx, dy) || 1, edge = w.Rt * 0.98 + c.R;
+        if (c.hold > 0) { c.hold -= dt; c.vx *= 0.8; c.vy *= 0.8; if (c.hold <= 0) { c.cool = 2 + Math.random() * 3; c.vx = (-dx / d) * 30; c.vy = (-dy / d) * 30; } }
+        else {
+          c.cool -= dt; c.wob += dt * 2;
+          const seek = c.cool > 0 ? -0.2 : 1;
+          c.vx += ((dx / d) * 34 * seek + Math.cos(c.wob * 1.3) * 16) * dt; c.vy += ((dy / d) * 34 * seek + Math.sin(c.wob) * 16) * dt;
+          const sp = Math.hypot(c.vx, c.vy), max = 52; if (sp > max) { c.vx *= max / sp; c.vy *= max / sp; }
+          if (d < edge && c.cool <= 0) { c.hold = 2.5 + Math.random() * 3; }
+        }
+        c.x += c.vx * dt; c.y += c.vy * dt;
+        if (c.x < -80 || c.x > W + 80 || c.y < -80 || c.y > H + 80) { const a = w.path(0.15 + Math.random() * 0.6); c.x = a.x; c.y = a.y; c.vx = c.vy = 0; c.cool = 0; }
+      }
+      c.glow = c.hold > 0 ? 0.25 + 0.2 * Math.sin(tt * 6) : 0;
+      const ang = Math.atan2(c.vy, c.vx), el = Math.min(0.25, Math.hypot(c.vx, c.vy) / 90);
+      cellAt(c, c.x, c.y, c.R, (th) => 1 + el * Math.cos(2 * (th - ang)));
     }
     ctx.globalAlpha = 1;
     if (!reduce && visible) raf = requestAnimationFrame(draw);
@@ -212,9 +256,11 @@
   const stage = open.querySelector(".open-stage");
   stage.addEventListener("pointermove", (e) => { const b = cv.getBoundingClientRect(); mouse.x = e.clientX - b.left; mouse.y = e.clientY - b.top; mouse.on = true; });
   stage.addEventListener("pointerleave", () => { mouse.on = false; mouse.x = mouse.y = -9999; });
-  stage.addEventListener("pointerdown", (e) => { // a tap or click sends a ripple through the tissue
-    const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
-    for (const d of dots) { const dx = d.x - x, dy = d.y - y, m = Math.hypot(dx, dy) || 1; if (m < 320) { const f = (1 - m / 320) * 14; d.vx += (dx / m) * f; d.vy += (dy / m) * f; } }
+  stage.addEventListener("pointerdown", (e) => {   // a tap sends a ripple through everything nearby
+    const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, w = world;
+    const kick = (p, px, py) => { const dx = px - x, dy = py - y, m = Math.hypot(dx, dy) || 1; if (m < 320) { const f = (1 - m / 320) * 12; p.vx += (dx / m) * f; p.vy += (dy / m) * f; } };
+    w.dust.forEach((p) => kick(p, p.x, p.y));
+    [...w.tumour, ...w.macs, ...w.tcells].forEach((c) => c.pts.forEach((p) => kick(p, c.x ?? w.tc.x, c.y ?? w.tc.y)));
   });
   function onScroll() {
     const r = open.getBoundingClientRect(), span = open.offsetHeight - innerHeight;
@@ -222,7 +268,6 @@
     title.style.opacity = String(Math.max(0, 1 - prog * 2.2));
     title.style.transform = `translateY(${-prog * 60}px)`;
     hint.style.opacity = String(Math.max(0, 0.7 - prog * 4));
-    cap.style.opacity = String(Math.max(0, Math.min((prog - 0.3) / 0.12, (0.72 - prog) / 0.12, 1)));
     const v = Math.max(0, (prog - 0.78) / 0.22); veil.style.opacity = String(v);
     bar.classList.toggle("on-paper", v > 0.5 || r.bottom < 70);
     if (reduce) draw(0);
