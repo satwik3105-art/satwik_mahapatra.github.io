@@ -5,7 +5,7 @@
   const [site, posts, projects, campus, ph] = await Promise.all([get("site"), get("posts"), get("projects"), get("campus").catch(() => []), S.photos()]);
   const band = S.photoFor(ph, "home");
   const latest = [...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
-  const row = (href, p) => `<li class="row" data-rise><time datetime="${p.date}">${fmt(p.date, { month: "short", year: "numeric" })}</time><div><a class="t" href="${href}">${typo(esc(p.title))}</a>${p.summary ? `<p>${typo(esc(p.summary))}</p>` : ""}</div></li>`;
+  const row = (href, p) => `<li class="row" data-rise><time datetime="${p.date}">${fmt(p.date)}</time><div><a class="t" href="${href}">${typo(esc(p.title))}</a>${p.summary ? `<p>${typo(esc(p.summary))}</p>` : ""}</div></li>`;
   app.innerHTML = `<main id="main" class="page" style="padding-bottom:clamp(40px,7vh,72px)">
     <section class="intro" data-rise>${(site.bioParagraphs || []).map((b, k) => `<p class="${k ? "" : "lead"}">${typo(esc(b))}</p>`).join("")}</section>
   </main>
